@@ -1,0 +1,1 @@
+document.getElementById('customer-documents-open').onclick=()=>{const packet={version:1,state:structuredClone(state),scope,carrier:document.getElementById('carrier').value,proposalCarrier:document.getElementById('proposal-carrier').value,createdAt:new Date().toISOString(),priceDate:devicePriceDate};location.href='/customer-preview#quote='+QuoteTransfer.encode(packet);};

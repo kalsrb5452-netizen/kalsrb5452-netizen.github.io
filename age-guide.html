@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>나이대별 휴대폰 요금제 안내 · 마징가텔레콤</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="design.css">
+  <style>
+    .age-guide{max-width:980px}
+    .age-guide h1,.age-guide h2{margin:0}
+    .age-guide .intro{min-height:0;display:block}
+    .guide-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+    .guide-controls label{min-width:180px}
+    .age-guide section{margin-bottom:12px}
+    .price-band h3{margin:10px 0 4px;font-size:15px}
+    .age-guide table{width:100%;table-layout:fixed}
+    .age-guide th,.age-guide td{white-space:normal;overflow-wrap:anywhere}
+    .age-guide th:first-child{width:13%}
+    .age-guide th:nth-child(2){width:31%}
+    .age-guide th:nth-child(3){width:17%}
+    .age-guide [hidden]{display:none}
+    .guide-sources{font-size:12px;color:var(--muted);padding-block:6px 16px}
+    .guide-sources a{display:inline-block;margin:6px 10px 0 0;text-decoration:underline}
+    @media(max-width:570px){
+      .age-guide th,.age-guide td{padding:5px 4px;font-size:12px}
+      .age-guide th:first-child{width:16%}
+    }
+    @media print{
+      .age-guide{max-width:none}
+      .age-guide .intro{display:block;padding:10px 13px;margin:0 0 8px}
+      .age-guide .intro h1{font-size:20pt}
+      .guide-controls{display:none}
+      .age-guide section{padding:7px 10px;margin-bottom:6px;box-shadow:none}
+      .price-band{break-inside:avoid}
+      .price-band h3{margin:5px 0 2px;font-size:10pt;break-after:avoid}
+      .age-guide section h2{font-size:12pt}
+      .age-guide table{margin-top:4px;font-size:9pt}
+      .age-guide th,.age-guide td{padding:4px 5px}
+      .guide-sources{font-size:8pt;padding:4px 0}
+    }
+  </style>
+  <script defer src="age-guide.js"></script>
+<link rel="stylesheet" href="fonts/pretendard.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="print.css"></head>
+<body>
+  <main class="age-guide">
+    <div class="intro">
+      <p class="intro-label">마징가텔레콤 · 울산 남구 팔등로 63</p>
+      <h1>나이대별 휴대폰 요금제 안내</h1>
+      <p>월정액과 연령 혜택 적용 후 데이터 제공량을 비교해 보세요.</p>
+    </div>
+    <div class="guide-controls">
+      <label>인쇄할 나이대
+        <select id="guide-age">
+          <option value="all">전체 나이대</option>
+          <option value="kids">키즈 · 만 12세 이하</option>
+          <option value="teens">청소년 · 만 13~18세</option>
+          <option value="young">청년 · 만 19~34세</option>
+          <option value="adult">일반 · 만 35~64세</option>
+          <option value="senior">시니어 · 만 65세 이상</option>
+        </select>
+      </label>
+      <label>월정액 가격대
+        <select id="guide-price">
+          <option value="all">전체 가격대</option>
+          <option value="under30">3만 원 미만</option>
+          <option value="30to49">3만~5만 원 미만</option>
+          <option value="50to69">5만~7만 원 미만</option>
+          <option value="70plus">7만 원 이상</option>
+        </select>
+      </label>
+      <button id="guide-print" type="button">A4 인쇄</button>
+      <a class="outline" href="/#quote">견적서 열기</a>
+    </div>
+    <div id="age-groups"></div>
+    <p id="guide-empty" class="hint" role="status" hidden>이 나이대와 가격대에 표시할 대표 요금제가 없습니다.</p>
+    <footer class="guide-sources">
+      <p>2026년 11월 16일 확인. 금액은 부가세 포함 월정액이며 선택약정·결합 할인 전입니다. 가입과 혜택은 실제 고객의 만 나이와 이용 조건에 따라 달라집니다.</p>
+      <p>데이터 제공량은 휴대폰 사용 기준입니다. 테더링·데이터 나눠쓰기는 요금제별 한도를 확인하세요.</p>
+      <a href="https://shop.tworld.co.kr/magazine/plan/personalized-plan-guide.html">SKT 연령 혜택</a>
+      <a href="https://shop.kt.com/direct/checkimei.do">KT 덤 혜택</a>
+      <a href="https://www.lguplus.com/mobile/plan/mplan/plan-all">LG U+ 요금제</a>
+      <a href="https://www.lguplus.com/mobile/plan/addon/addon-data/LRZ1000311">LG U+ 청년 공유 데이터</a>
+    </footer>
+  </main>
+</body>
+</html>

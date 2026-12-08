@@ -1,0 +1,704 @@
+/* Paper styles for A4 handouts. Loaded last and also copied into the
+   measured print frame, so these rules win over the on-screen cards.
+   Dark rules and black type stay readable on a laser printer and in grayscale.
+   Large color fills are avoided because they turn muddy in black and white. */
+
+@media print {
+  .pv-document,
+  .print-sheet,
+  .print-sheet-inner {
+    font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    color: #161616;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .pv-document {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .pv-document-head {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10pt;
+    margin: 0 0 8pt;
+    padding: 2pt 0 7pt;
+    border: 0;
+    border-bottom: 3pt solid #123d32;
+    border-radius: 0;
+    background: #fff !important;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .pv-document-head > div > b {
+    display: flex;
+    align-items: center;
+    gap: 5pt;
+    margin: 0 0 1pt;
+    font-size: 9.5pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #123d32;
+  }
+
+  .pv-document-head > div > b::before,
+  .age-guide .intro-label::before {
+    content: "";
+    display: inline-block;
+    width: 13pt;
+    height: 13pt;
+    flex: none;
+    background: url("brand.svg") center / contain no-repeat;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .age-guide .intro-label { display: flex; align-items: center; gap: 5pt; }
+
+  .pv-document-head > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .pv-document-head h2 {
+    display: block;
+    margin: 0;
+    font-size: 16.5pt;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: #111;
+  }
+
+  .pv-document-head p {
+    margin: 2pt 0 0;
+    font-size: 9pt;
+    line-height: 1.35;
+    color: #333;
+  }
+
+  .pv-document-head a {
+    font-size: 13pt;
+    font-weight: 800;
+    line-height: 1;
+    color: #111 !important;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .pv-document-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 3pt;
+    flex: none;
+    max-width: 46%;
+  }
+
+  .price-asof {
+    margin: 0;
+    padding: 1.5pt 4pt 2pt;
+    border: 1pt solid #111;
+    border-radius: 0;
+    background: #fff !important;
+    color: #111 !important;
+    text-align: right;
+    line-height: 1.2;
+  }
+
+  .price-asof b,
+  .price-asof span {
+    display: block;
+    color: #111 !important;
+  }
+
+  .price-asof b { font-size: 8pt; font-weight: 800; }
+  .price-asof span { font-size: 7pt; font-weight: 500; }
+
+  .print-page-number {
+    position: absolute;
+    left: 4mm;
+    right: 4mm;
+    bottom: 2mm;
+    display: flex;
+    justify-content: space-between;
+    gap: 8pt;
+    align-items: baseline;
+    color: #111 !important;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  .print-price-date { color: #111 !important; font-weight: 800; }
+
+  .print-sheet .pv-section,
+  .pv-section {
+    margin: 8pt 0 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    break-inside: auto;
+  }
+
+  .pv-section > h3,
+  .pv-expanded > h3 {
+    margin: 0 0 4pt;
+    padding: 0 0 2pt;
+    border-bottom: 0.75pt solid #111;
+    font-size: 11pt;
+    font-weight: 800;
+    color: #111 !important;
+    break-after: avoid;
+  }
+
+  .pv-family-device,
+  .pv-plan,
+  .pv-dates > div {
+    break-inside: avoid;
+    border-bottom: 0.4pt solid #c8c8c8;
+  }
+
+  .pv-family-device {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 8pt;
+    align-items: end;
+    padding: 6pt 0;
+  }
+
+  .pv-family-device b,
+  .pv-plan > b {
+    font-size: 11pt;
+    color: #111;
+  }
+
+  .pv-family-device strong,
+  .pv-plan strong {
+    font-size: 12.5pt;
+    line-height: 1.25;
+    color: #111;
+  }
+
+  .pv-family-device .pv-credit,
+  .pv-credit {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #111 !important;
+  }
+
+  .pv-family-device small,
+  .pv-family-device span,
+  .pv-note,
+  .pv-footer small {
+    color: #333 !important;
+  }
+
+  .pv-device-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12pt;
+    margin-top: 6pt;
+    padding: 7pt 8pt;
+    border: 1.75pt solid #123d32;
+    border-radius: 0;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .pv-device-total b {
+    font-size: 13pt;
+    color: #111;
+  }
+
+  .pv-monthly {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+    margin-top: 4pt;
+  }
+
+  .pv-monthly > div {
+    padding: 8pt 9pt;
+    border: 0.9pt solid #222;
+    border-radius: 0;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .pv-monthly .pv-highlight {
+    border: 2.25pt solid #123d32;
+    background: #fff !important;
+  }
+
+  .pv-monthly > div > span,
+  .pv-best > span,
+  .pv-carrier-grid span {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .pv-monthly strong {
+    display: block;
+    margin: 1pt 0;
+    font-size: 20pt;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #111 !important;
+  }
+
+  .pv-monthly .pv-highlight strong {
+    font-size: 24pt;
+  }
+
+  .pv-best {
+    margin: 8pt 0 6pt;
+    padding: 0;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+
+  .pv-best strong {
+    display: block;
+    margin: 1pt 0;
+    font-size: 15pt;
+    color: #111 !important;
+  }
+
+  .pv-carrier-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6pt;
+  }
+
+  .pv-carrier-grid > section {
+    margin: 0;
+    padding: 7pt 8pt;
+    border: 0.9pt solid #222;
+    border-radius: 0;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .pv-carrier-grid .pv-recommended {
+    border: 2.4pt solid #111;
+    background: #fff !important;
+  }
+
+  .pv-carrier-grid b {
+    font-size: 11pt;
+    color: #111;
+  }
+
+  .pv-carrier-grid strong {
+    display: block;
+    margin: 1pt 0;
+    font-size: 14pt;
+    letter-spacing: -0.03em;
+    color: #111 !important;
+  }
+
+  .pv-carrier-grid dl {
+    margin: 6pt 0 0;
+    padding-top: 5pt;
+    border-top: 0.5pt solid #bbb;
+  }
+
+  .pv-saving {
+    display: block;
+    margin-top: 8pt;
+    padding: 8pt 10pt;
+    border: 2pt solid #123d32;
+    border-radius: 0;
+    background: #fff !important;
+    color: #111 !important;
+    break-inside: avoid;
+  }
+
+  .pv-saving,
+  .pv-saving strong,
+  .pv-saving b,
+  .pv-saving span {
+    color: #111 !important;
+  }
+
+  .pv-saving > strong {
+    display: block;
+    margin-bottom: 3pt;
+    font-size: 10pt;
+  }
+
+  .pv-saving b {
+    font-size: 13pt;
+  }
+
+  .pv-document table,
+  .print-sheet table,
+  .age-guide table,
+  .price-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+    background: #fff;
+  }
+
+  .pv-document th,
+  .print-sheet th,
+  .age-guide th,
+  .price-table th,
+  .pv-payment-stages th {
+    padding: 4pt 5pt;
+    border: 0;
+    border-bottom: 1.15pt solid #111;
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 8pt;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .pv-document table:not(.pv-payment-stages) th:not(:first-child),
+  .pv-document table:not(.pv-payment-stages) td:not(:first-child),
+  .print-sheet table:not(.pv-payment-stages) th:not(:first-child),
+  .print-sheet table:not(.pv-payment-stages) td:not(:first-child) {
+    text-align: right;
+  }
+
+  .pv-document td,
+  .print-sheet td,
+  .age-guide td,
+  .price-table td,
+  .pv-payment-stages td {
+    padding: 5pt;
+    border: 0;
+    border-bottom: 0.35pt solid #cfcfcf;
+    background: #fff !important;
+    color: #161616;
+    font-size: 9pt;
+    vertical-align: top;
+  }
+
+  .pv-payment-stages td:last-child,
+  .pv-payment-stages th:last-child {
+    text-align: right;
+  }
+
+  .pv-payment-stages strong {
+    font-size: 12.5pt;
+    color: #111 !important;
+    white-space: nowrap;
+  }
+
+  .pv-payment-stages tbody tr:last-child td {
+    border-top: 1.25pt solid #123d32;
+    border-bottom: 1.6pt solid #123d32;
+    font-weight: 800;
+  }
+
+  .pv-payment-stages tbody tr:last-child strong {
+    font-size: 15pt;
+  }
+
+  .pv-payment-stages tr,
+  .age-guide tr,
+  .price-table tr,
+  .print-sheet tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .pv-addon-section {
+    margin: 8pt 0;
+    padding: 7pt 8pt !important;
+    border: 0.9pt solid #222 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    break-inside: auto;
+  }
+
+  .pv-addon-card {
+    margin: 5pt 0;
+    padding: 6pt 0;
+    border: 0 !important;
+    border-bottom: 0.4pt solid #ccc !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .pv-addon-title > b,
+  .pv-addon-cost strong,
+  .pv-addon-subtotal strong,
+  .pv-addon-family-total strong {
+    color: #111 !important;
+  }
+
+  .pv-addon-subtotal,
+  .pv-addon-family-total {
+    padding: 6pt 0 0;
+    border-radius: 0;
+    border-top: 1.15pt solid #111;
+    background: #fff !important;
+  }
+
+  .pv-footer {
+    margin-top: 10pt;
+    padding-top: 6pt;
+    border-top: 0.75pt solid #111;
+    color: #222;
+    break-inside: avoid;
+  }
+
+  .pv-footer strong {
+    color: #111 !important;
+    font-size: 10pt;
+  }
+
+  .print-page-number {
+    color: #333 !important;
+    font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif !important;
+  }
+
+  .purchase-required {
+    border: 1.5pt solid #111 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    overflow: hidden;
+  }
+
+  .purchase-required-heading {
+    padding: 7pt 8pt;
+    background: #111 !important;
+    color: #fff !important;
+    break-after: avoid;
+  }
+
+  .purchase-required-heading h4,
+  .purchase-required-heading p,
+  .purchase-required-heading span {
+    color: #fff !important;
+  }
+
+  .purchase-required li > strong,
+  .purchase-required li b,
+  .purchase-contact,
+  .purchase-contact a {
+    color: #111 !important;
+  }
+
+  .purchase-required .purchase-wired,
+  .purchase-required .purchase-mobile-holding {
+    background: #fff !important;
+    border-left: 2pt solid #111;
+  }
+
+  .openchat-card,
+  .schedule-qr-card,
+  .review-qr-card,
+  .guide-credit,
+  .bundle-notice,
+  .important-note {
+    border: 0.9pt solid #222 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    color: #161616 !important;
+    break-inside: avoid;
+  }
+
+  .openchat-card a,
+  .schedule-qr-card a,
+  .schedule-qr-card strong,
+  .review-qr-card strong {
+    color: #111 !important;
+  }
+
+  .age-guide {
+    max-width: none;
+    color: #161616;
+    font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  }
+
+  .age-guide .intro {
+    display: block !important;
+    margin: 0 0 8pt !important;
+    padding: 0 0 7pt !important;
+    border-bottom: 3pt solid #123d32;
+    background: transparent !important;
+  }
+
+  .age-guide .intro-label {
+    margin: 0 0 2pt;
+    font-size: 9.5pt;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #123d32;
+  }
+
+  .age-guide .intro h1 {
+    font-size: 18pt !important;
+    line-height: 1.2;
+    color: #111;
+  }
+
+  .age-guide .intro p {
+    margin: 2pt 0 0;
+    color: #333;
+  }
+
+  .age-guide .guide-controls,
+  .age-guide .intro a.outline {
+    display: none !important;
+  }
+
+  .age-guide section {
+    margin: 0 0 8pt !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    break-inside: auto;
+  }
+
+  .age-guide section h2 {
+    margin: 8pt 0 3pt;
+    font-size: 12pt;
+    color: #111;
+    break-after: avoid;
+  }
+
+  .age-guide .price-band {
+    break-inside: auto;
+  }
+
+  .age-guide .price-band h3 {
+    margin: 5pt 0 1pt;
+    font-size: 10pt;
+    break-after: avoid;
+  }
+
+  .guide-sources {
+    border-top: 0.6pt solid #111;
+    color: #333 !important;
+    font-size: 8pt;
+  }
+
+  body:has(.price-table) .intro {
+    display: block !important;
+    margin: 0 0 6pt;
+    padding: 0 0 6pt;
+    border-bottom: 3pt solid #123d32;
+  }
+
+  body:has(.price-table) .intro h1 {
+    font-size: 16pt;
+    color: #111;
+  }
+
+  body:has(.price-table) header,
+  body:has(.price-table) .price-tools,
+  body:has(.price-table) .intro a {
+    display: none !important;
+  }
+
+  .price-table .payout {
+    color: #111 !important;
+    font-weight: 800;
+  }
+
+  .date-line {
+    display: inline-block;
+    margin: 0 0 6pt;
+    padding: 2pt 5pt;
+    border: 1pt solid #111;
+    border-radius: 0;
+    background: #fff !important;
+    color: #111 !important;
+    font-weight: 800;
+  }
+
+  .qr-card {
+    border: 1.5pt solid #111 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #111;
+  }
+
+  .qr-card h2,
+  .qr-card .phone,
+  .qr-card .brand {
+    color: #111;
+  }
+
+  /* The host frame, not the page inside it. Inline size loses to !important. */
+  #nl-badge-frame,
+  iframe[title="Powered by Netlify"],
+  iframe[id^="nl-badge"] {
+    display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    clip-path: none !important;
+  }
+
+  .bundle-catalog .bundle-product-link,
+  .bundle-catalog .bundle-product-link:visited {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  .bundle-catalog .bundle-link-mark { display: none !important; }
+
+  body.bundle-sheet > header,
+  body.bundle-sheet .bundle-back { display: none !important; }
+
+  body.bundle-sheet main { max-width: none; padding: 0; }
+
+  .bundle-sheet .pv-document { break-inside: auto; }
+
+  .bundle-sheet .bundle-rate-scroll { overflow: visible; }
+
+  .bundle-sheet .bundle-product-table {
+    width: 100%;
+    margin-top: 6pt;
+    border-collapse: collapse;
+    font-size: 8pt;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .bundle-sheet .bundle-product-table thead {
+    display: table-header-group;
+  }
+
+  .bundle-sheet .bundle-product-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .bundle-sheet .bundle-product-table th,
+  .bundle-sheet .bundle-product-table td {
+    padding: 2pt 3pt;
+    border-bottom: 0.4pt solid #111;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .bundle-sheet .bundle-product-table th:first-child,
+  .bundle-sheet .bundle-product-table td:first-child {
+    min-width: 18mm;
+    text-align: left;
+  }
+}

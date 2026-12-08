@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기기 시세 확인 · 마징가텔레콤</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="design.css">
+<script defer src="data.js"></script>
+<script defer src="calc.js"></script>
+<script defer src="devices.js?v=20261208"></script>
+<script defer src="price-review.js"></script>
+<style>
+.price-tools{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.price-tools label{flex:1 1 180px}.price-table{min-width:850px}.price-table th,.price-table td{white-space:pre-line}.price-table td:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}.price-table small{display:block;font-size:11px}.price-table .payout{color:#a03436;font-weight:750}.price-table th{text-align:center}.price-table th:first-child{text-align:left}.date-line{color:var(--teal);font-weight:750;margin:8px 0}.empty-prices{padding:25px;text-align:center}.price-legend{margin-top:14px;font-size:13px}
+@media print{header,.price-tools,.intro a{display:none}.price-table{min-width:0}table{font-size:8pt}th,td{padding:4px}section{padding:0;border:0}}
+</style>
+<link rel="stylesheet" href="fonts/pretendard.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="print.css"></head>
+<body>
+<header><div class="top"><div class="brand"><div class="mark">M</div><div>마징가텔레콤<small>기기 시세 확인</small></div></div><a class="outline" href="/">견적서로 돌아가기</a></div></header>
+<main>
+<div class="intro"><h1>기기 시세 확인</h1><a class="outline" href="/">견적서 열기</a></div>
+<section aria-labelledby="prices-heading">
+<h2 id="prices-heading">3사 모델별 가격</h2>
+<p class="date-line" id="price-date"></p>
+<div class="price-tools">
+<label>모델 검색<input id="model-search" type="search" placeholder="예) S26, 폴드, 아이폰"></label>
+<label>표시 금액<select id="payment"><option value="0">완납금액</option><option value="24">24개월 월 할부금</option><option value="30">30개월 월 할부금</option><option value="36">36개월 월 할부금</option></select></label>
+<label>금액 단위<select id="unit"><option value="won">원</option><option value="ten-thousand" selected>만원 · 원본 시세표 단위</option></select></label>
+</div>
+<p id="price-description" class="hint"></p>
+<div class="scroll" id="price-table"></div>
+<p class="price-legend">완납표의 마이너스 금액은 고객 지급액입니다. 할부는 양수인 완납금액에 10%를 더하고 연 5.9% 원리금균등상환으로 계산합니다. 마지막 회차는 원 단위 반올림에 따라 조정됩니다.</p>
+<p class="hint">512GB는 견적서의 가족 회선별 기기 선택에서 통신사별 완납 가격을 직접 입력합니다. 이 페이지는 등록된 256GB 기본 시세를 표시합니다.</p>
+</section>
+</main>
+</body>
+</html>

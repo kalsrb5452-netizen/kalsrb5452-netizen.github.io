@@ -106,6 +106,15 @@
       doc.head.append(link);
     }));
     await Promise.all(loaded);
+    // 화면 전용(@media screen) 규칙은 실제 인쇄에는 적용되지 않으므로, 쪽 높이를 재기 전에 빼서 측정과 인쇄 결과를 같게 한다.
+    Array.from(doc.styleSheets).forEach(sheet => {
+      try {
+        for (let i = sheet.cssRules.length - 1; i >= 0; i--) {
+          const rule = sheet.cssRules[i];
+          if (rule.type === 4 && /\bscreen\b/.test(rule.conditionText) && !/\bprint\b/.test(rule.conditionText)) sheet.deleteRule(i);
+        }
+      } catch {}
+    });
     await doc.fonts?.ready;
     doc.body.className = mode === 'comparison' ? 'print-switch-mode' : '';
     const style = doc.createElement('style');

@@ -334,3 +334,7 @@ input[type=checkbox]{accent-color:var(--teal)}
 .partner-card-fields>summary span{font-weight:400;font-size:.85em;color:#6b5a2a;margin-left:6px}
 .partner-card-fields label{display:block;margin-top:8px}
 .partner-card-line{font-weight:600}
+/* 통신사별 제휴카드 안내 출력 버튼 (2026-12-10) */
+.partner-card-guide{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.partner-card-guide>span{flex:1 0 100%;font-weight:700;font-size:.9em;color:#175749}
+.partner-card-guide a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.9em}

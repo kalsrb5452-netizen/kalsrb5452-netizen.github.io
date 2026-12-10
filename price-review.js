@@ -7,6 +7,7 @@ function renderPrices(){
  const rows=devicePriceRows.filter(row=>row[0].replace(/\s/g,'').toLowerCase().includes(query));
  const tbody=rows.map(row=>{
    const cells=row[2].map((value,column)=>{
+     if(value==null)return '<td class="no-price" title="오늘 시세 없음">—</td>';
      if(!term)return '<td'+(value<0?' class="payout"':'')+'>'+amount(value*10000)+'</td>';
      const member={
        carrier:column%2?carriers[Math.floor(column/2)]:carriers[(Math.floor(column/2)+1)%3],

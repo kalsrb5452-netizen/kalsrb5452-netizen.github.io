@@ -1,5 +1,5 @@
 // Store-provided full-payment prices. All entries are 256GB, in KRW.
-const devicePriceDate='2026-12-09';
+const devicePriceDate='2026-12-10';
 const devicePriceRows=[
  ['아이폰18프로',1990000,[97,110,73,92,70,100]],
  ['아이폰18프로맥스',2190000,[178,154,136,155,132,162],true],
@@ -15,8 +15,11 @@ const devicePriceRows=[
  ['아이폰17에어',1584000,[45,51,34,53,39,73]],
  ['아이폰17프로',1782000,[89,81,65,71,59,93]],
  ['아이폰17프로맥스',1980000,[159,152,128,134,131,155],true],
- ['아이폰17E (KT 공시)',990000,[95,90,45,45,86,86]]
+ ['아이폰17E (KT 공시)',990000,[95,90,45,45,86,86]],
+ ['플립7',1485000,[51,80,null,null,null,null]],
+ ['폴드7',2379300,[143,167,null,null,null,null]]
 ];
+// null = 그 통신사 시세표 칸이 비어 있음(오늘 시세 없음). 0원으로 계산하지 않는다.
 // Official eligibility checked 2026-11-18; maintenance months are store conditions.
 function deviceInsurance(member,index,day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})){
  const d=member.device, row=devicePriceRows.find(row=>row[0]===d?.model);
@@ -60,6 +63,8 @@ function deviceAddonSurcharge(member,index){
  const items=rules.filter(r=>!r[2]).map(([name,amount])=>({name,amount}));
  return {items,total:items.reduce((s,i)=>s+i.amount,0)};
 }
+// 제휴카드 할인: 가족 구성원별 입력(member.device.partnerCard, 원). 할부 추가금 전 기기값에서 빼고, 마이너스면 그 절댓값을 그 구성원의 익월 송금액으로 본다.
+function partnerCardAmount(member){return Math.max(0,Math.round(Number(member?.device?.partnerCard)||0));}
 function deviceQuote(member,index){
  const d=member.device;
  if(!d?.model)return null;
@@ -67,10 +72,11 @@ function deviceQuote(member,index){
  const row=budget?['보급형',0]:devicePriceRows.find(row=>row[0]===d.model);
  if(!row)return {missing:true,unavailable:true};
  const change=member.carrier===carriers[index]?'change':'move';
+ if(!budget&&d.capacity!=='512'&&row[2][index*2+(change==='change'?1:0)]==null)return {missing:true,unavailable:true};
  const baseCash=budget?(d['budgetCash_'+index]==null||d['budgetCash_'+index]===''?0:Number(d['budgetCash_'+index])):d.capacity==='512'?(d['custom512_'+index]==null||d['custom512_'+index]===''?null:Number(d['custom512_'+index])):row[2][index*2+(change==='change'?1:0)]*10000;
  if(baseCash===null||!Number.isFinite(baseCash))return {missing:true,budget};
- const surcharge=deviceAddonSurcharge(member,index);
- const cash=baseCash+surcharge.total;
+ const surcharge=deviceAddonSurcharge(member,index),partnerCard=partnerCardAmount(member);
+ const cash=baseCash+surcharge.total-partnerCard;
  const selection=selectionTerm(member.options[index])>0;
  if(!budget&&selection!==!!row[3])return {agreementIssue:true,selection:!!row[3]};
  const term=Number(d.term)||0;
@@ -89,17 +95,20 @@ function deviceQuote(member,index){
    payments.push(payment);
    balance-=payment-interest;
  }
- return {model:budget?(String(d.budgetModel||'').trim()||'모델명 미입력'):row[0],capacity:d.capacity,change,term,cash,baseCash,surcharge,installmentSurcharge,budgetSupport,principal,payout,payments,
+ return {model:budget?(String(d.budgetModel||'').trim()||'모델명 미입력'):row[0],capacity:d.capacity,change,term,cash,baseCash,surcharge,installmentSurcharge,partnerCard,budgetSupport,principal,payout,payments,
    fee:payments.reduce((a,b)=>a+b,0)- (term?principal:0),selection:budget?selection:!!row[3]};
 }
+function partnerCardLine(d){return d?.partnerCard?'제휴카드 할인 −'+money(d.partnerCard):'';}
+function partnerCardTotal(members,index){return members.reduce((total,m)=>total+(deviceQuote(m,index)?.partnerCard||0),0);}
+function partnerCardNote(members,index){const parts=members.map((m,i)=>{const d=deviceQuote(m,index);return d?.partnerCard?'가족 '+(i+1)+' −'+money(d.partnerCard):'';}).filter(Boolean);return parts.length?'제휴카드 할인 '+parts.join(' / ')+' · 각 구성원 기기값에서 차감 (할부 추가금 전, 기기값보다 크면 남는 금액은 그 구성원 익월 송금액)':'';}
 function deviceControls(member){
  const d=member.device??={model:'',capacity:'256',change:'move',term:'0',custom512_0:'',custom512_1:'',custom512_2:''};
  return '<details class="device-fields"><summary>기기 선택 · 완납 / 할부</summary><p class="hint">시세 적용일 '+devicePriceDate+' · 할부 추가금 완납금액의 10% · 연 5.9% · 512GB 가격은 미가입 추가금을 더하기 전 기준가를 원 단위로 입력</p><div class="fields">'+
- choose('모델','model',[['','기기값 미포함'],['보급형','보급형 · 요금제·기기값 직접 입력'],...devicePriceRows.map(r=>[r[0],r[0]+(r[3]?' · 선택약정':'')])])+
+ choose('모델','model',[['','기기값 미포함'],['보급형','보급형 · 요금제·기기값 직접 입력'],...devicePriceRows.map(r=>[r[0],r[0]+(r[3]?' · 선택약정':'')+(r[2].some(v=>v==null)?' · '+carriers.filter((c,i)=>r[2][i*2]!=null||r[2][i*2+1]!=null).join('·')+'만 시세':'')])])+
  choose('용량','capacity',[['128','128GB (보급형)'],['256','256GB'],['512','512GB']])+
  '<p class="hint">개통 유형은 현재 통신사 기준 자동 적용: 현재 통신사는 기기변경, 다른 통신사는 번호이동</p>'+
  choose('납부 방식','term',[['0','완납'],['24','24개월'],['30','30개월'],['36','36개월']])+
- carriers.map((carrier,i)=>'<label>'+carrier+' 512GB 완납 가격 (원)<input type="number" step="1" data-key="custom512_'+i+'"></label>').join('')+'</div><div class="budget-device-panel" hidden><h4>보급형 · 개통 / 유지 후 요금제 직접 선택</h4><label>모델명<input type="text" data-key="budgetModel" maxlength="80" placeholder="예: 갤럭시 A36"></label><p class="hint">첫 6개월 요금제와 이후 요금제만 선택해도 견적을 볼 수 있습니다. 완납 기준가를 비우면 0원 기준으로 계산하며, 실제 기기값이 있으면 입력하세요. 일반 파손보험이 자동 선택됩니다. 필요한 경우 통신사별 설정에서 변경할 수 있습니다. 보급형은 보험·부가서비스 미가입 추가금이 없습니다. 할부 선택 시 원금의 10% 추가금과 연 5.9% 이자는 반영됩니다.</p><div class="fields">'+carriers.map((carrier,i)=>'<div data-budget="'+i+'"><strong>'+carrier+'</strong><label>첫 6개월 개통 요금제<select data-budget-initial="'+i+'">'+option('','직접 선택해 주세요')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>6개월 이후 변경 요금제<select data-budget-after="'+i+'">'+option('','자동 추천 요금제')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>보급형 완납 기준가 (원)<input type="number" step="1" data-budget-cash="'+i+'"></label><label>고객 지급 지원금 (원)<input type="number" min="0" step="1" data-budget-support="'+i+'" placeholder="예: 100000"></label><small>기기값·월요금과 별도 지급하며 총비용에서 1회 차감합니다.</small></div>').join('')+'</div></div><p class="hint">마이너스 금액은 고객 지급액입니다. 할부는 양수인 완납금액에 10%를 더한 금액을 기준으로 계산합니다. 마이너스 지급금에는 추가하지 않습니다.</p><div class="device-preview" aria-live="polite"></div><div class="device-insurance-preview" aria-live="polite"></div></details>';
+ carriers.map((carrier,i)=>'<label>'+carrier+' 512GB 완납 가격 (원)<input type="number" step="1" data-key="custom512_'+i+'"></label>').join('')+'</div><div class="budget-device-panel" hidden><h4>보급형 · 개통 / 유지 후 요금제 직접 선택</h4><label>모델명<input type="text" data-key="budgetModel" maxlength="80" placeholder="예: 갤럭시 A36"></label><p class="hint">첫 6개월 요금제와 이후 요금제만 선택해도 견적을 볼 수 있습니다. 완납 기준가를 비우면 0원 기준으로 계산하며, 실제 기기값이 있으면 입력하세요. 일반 파손보험이 자동 선택됩니다. 필요한 경우 통신사별 설정에서 변경할 수 있습니다. 보급형은 보험·부가서비스 미가입 추가금이 없습니다. 할부 선택 시 원금의 10% 추가금과 연 5.9% 이자는 반영됩니다.</p><div class="fields">'+carriers.map((carrier,i)=>'<div data-budget="'+i+'"><strong>'+carrier+'</strong><label>첫 6개월 개통 요금제<select data-budget-initial="'+i+'">'+option('','직접 선택해 주세요')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>6개월 이후 변경 요금제<select data-budget-after="'+i+'">'+option('','자동 추천 요금제')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>보급형 완납 기준가 (원)<input type="number" step="1" data-budget-cash="'+i+'"></label><label>고객 지급 지원금 (원)<input type="number" min="0" step="1" data-budget-support="'+i+'" placeholder="예: 100000"></label><small>기기값·월요금과 별도 지급하며 총비용에서 1회 차감합니다.</small></div>').join('')+'</div></div><p class="hint">마이너스 금액은 고객 지급액입니다. 할부는 양수인 완납금액에 10%를 더한 금액을 기준으로 계산합니다. 마이너스 지급금에는 추가하지 않습니다.</p><details class="partner-card-fields"'+(partnerCardAmount(member)?' open':'')+'><summary>제휴카드 할인 <span>누르면 이 회선 할인액을 입력할 수 있어요</span></summary><label>제휴카드 할인액 (원)<input type="number" min="0" step="1" data-key="partnerCard" placeholder="예: 540000"></label><p class="hint">이 회선 기기값(할부 추가금 전)에서 뺍니다. 기기값보다 크면 남는 금액을 이 회선 익월 송금액으로 드립니다. 비워 두면 0원입니다.</p></details><div class="device-preview" aria-live="polite"></div><div class="device-insurance-preview" aria-live="polite"></div></details>';
 }
 function quotePayout(result,members){
  const mobile=members.reduce((total,m)=>total+(deviceQuote(m,result.index)?.payout||0),0)+(result.simSupport||0);
@@ -113,7 +122,7 @@ function familySettlementGuide(result,members){
  const tableRows=rows.map(r=>[r.label,r.model,money(r.cash),money(r.loan),money(r.payout)]);
  if(result.cashGift)tableRows.push(['인터넷·TV 공통','현금 사은품','—','—',money(result.cashGift)]);
  tableRows.push(['가족 전체 합계','',money(totals.cash),money(totals.loan),money(totals.payout+(result.cashGift||0))]);
- return '<div class="quote-section family-settlement"><h4>가족별 기기값 · 송금액 한눈에 보기</h4>'+table(['구성원','기기','기기 완납 납부액','할부원금','송금받을 금액'],tableRows)+'<p class="hint">완납 납부액과 송금액은 각각 별도 정산합니다. 할부 선택 시 완납 납부액은 0원이며, 할부원금에는 10% 추가금이 포함됩니다. 할부이자는 월 할부금에 반영됩니다. 송금액은 기기·보급형·유심이동 지원금과 인터넷 사은품 합계입니다.</p></div>';
+ return '<div class="quote-section family-settlement"><h4>가족별 기기값 · 송금액 한눈에 보기</h4>'+table(['구성원','기기','기기 완납 납부액','할부원금','송금받을 금액'],tableRows)+(partnerCardNote(members,result.index)?'<p class="partner-card-line">'+partnerCardNote(members,result.index)+'</p>':'')+'<p class="hint">완납 납부액과 송금액은 각각 별도 정산합니다. 할부 선택 시 완납 납부액은 0원이며, 할부원금에는 10% 추가금이 포함됩니다. 할부이자는 월 할부금에 반영됩니다. 송금액은 기기·보급형·유심이동 지원금과 인터넷 사은품 합계입니다.</p></div>';
 }
 function deviceGuide(result,members){
  const cards=members.map((m,i)=>{
@@ -125,7 +134,7 @@ function deviceGuide(result,members){
   return '<div class="device-quote-card"><div class="sectionhead"><strong>가족 '+(i+1)+' · '+esc(d.model)+' '+esc(d.capacity)+'GB</strong><span class="quote-chip">'+(d.change==='change'?'기기변경':'번호이동')+' · '+(d.term?d.term+'개월 할부':'완납')+'</span></div><div class="device-quote-money"><div><span>'+(d.term?'할부원금':'기기 완납금액')+'</span><strong>'+money(d.principal)+'</strong></div>'+
    (d.payout?'<div class="payout"><span>고객 지급 지원금</span><strong>'+money(d.payout)+'</strong></div>':d.principal===0?'<div class="payout"><span>기기값</span><strong>0원</strong></div>':'')+
    (d.term?'<div class="payout"><span>월 할부금 · 이자 포함</span><strong>'+money(d.payments[0]||0)+'</strong></div>':'')+'</div>'+
-   '<p class="hint">기준 시세 '+money(d.baseCash)+' · '+(d.change==='change'?'기기변경':'번호이동')+' / 할부 추가금 '+money(d.installmentSurcharge)+' / 미가입 기기 추가금 '+money(d.surcharge.total)+(d.surcharge.items.length?' · '+d.surcharge.items.map(i=>esc(i.name)+' '+money(i.amount)).join(' / '):'')+'</p>'+
+   '<p class="hint">기준 시세 '+money(d.baseCash)+' · '+(d.change==='change'?'기기변경':'번호이동')+' / 할부 추가금 '+money(d.installmentSurcharge)+' / 미가입 기기 추가금 '+money(d.surcharge.total)+(d.surcharge.items.length?' · '+d.surcharge.items.map(i=>esc(i.name)+' '+money(i.amount)).join(' / '):'')+'</p>'+(d.partnerCard?'<p class="partner-card-line">'+partnerCardLine(d)+' · 기기값에서 차감</p>':'')+
    (d.term?'<p class="hint">연 5.9% · 총 할부이자 '+money(d.fee)+' · '+d.term+'회 납부 후 종료 · 마지막 회차 '+money(d.payments.at(-1)||0)+'</p>':'<p class="hint">월 기기 할부금 0원 · 완납액과 지원금은 개통 시 별도 정산합니다.</p>')+bankCard+'</div>';
  }).join('');
  const payout=quotePayout(result,members),account=members.find(m=>m.payoutBank||m.payoutAccount||m.payoutHolder)||members[0];
@@ -145,5 +154,5 @@ function devicePreview(member){
      ...quotes.slice(1).map(q=>money(q.payments[0]||0)+'/월'+(q.payout?' · 지급 '+money(q.payout):''))];
  });
  return '<div class="scroll">'+table(['통신사','개통 유형','기준 시세 · 추가금 전','완납 · 추가금 포함','24개월','30개월','36개월'],rows)+
- '</div><p class="hint">보험·부가서비스 미가입 기기 추가금 반영: '+carriers.map((c,i)=>c+' '+money(deviceAddonSurcharge(member,i).total)).join(' / ')+'. 할부 추가금 완납금액의 10%와 연 5.9% 포함. 마지막 회차는 원 단위 조정됩니다.</p>';
+ '</div>'+(partnerCardAmount(member)?'<p class="partner-card-line">제휴카드 할인 −'+money(partnerCardAmount(member))+' · 3사 모두 기기값(할부 추가금 전)에서 차감, 마이너스면 고객 지급(익월 송금)</p>':'')+'<p class="hint">보험·부가서비스 미가입 기기 추가금 반영: '+carriers.map((c,i)=>c+' '+money(deviceAddonSurcharge(member,i).total)).join(' / ')+'. 할부 추가금 완납금액의 10%와 연 5.9% 포함. 마지막 회차는 원 단위 조정됩니다.</p>';
 }

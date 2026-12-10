@@ -232,8 +232,32 @@
           if (banner) inner.append(doc.importNode(banner, true));
           inner.append(block);
           fitSingle();
+          // 최소 축소(0.9)로도 한 장을 넘으면 마지막 항목부터 다음 장 '이어서' 목록으로 넘긴다(쪽 아래 표시와 겹침 방지).
+          const list = block.querySelector(':scope > ol');
+          const overflowItems = [];
+          while (list && list.children.length > 1 && inner.getBoundingClientRect().height > maxHeight - 2) {
+            overflowItems.unshift(list.lastElementChild);
+            list.lastElementChild.remove();
+            inner.style.zoom = '';
+            delete current.dataset.scaled;
+            fitSingle();
+          }
           current.dataset.kind = 'required-notice';
           newSheet(classes);
+          if (overflowItems.length) {
+            const rest = block.cloneNode(false);
+            const heading = block.querySelector(':scope > .purchase-required-heading')?.cloneNode(true);
+            if (heading?.querySelector('h4')) heading.querySelector('h4').textContent += ' (이어서)';
+            const restList = doc.createElement('ol');
+            restList.start = list.children.length + 1;
+            overflowItems.forEach(item => restList.append(item));
+            if (heading) rest.append(heading);
+            rest.append(restList);
+            const contact = block.querySelector(':scope > .purchase-contact');
+            if (contact) rest.append(contact);
+            inner.append(rest);
+            fitSingle();
+          }
           continue;
         }
         place(block, classes);

@@ -328,3 +328,9 @@ input[type=checkbox]{accent-color:var(--teal)}
 .family-settlement table{width:100%;table-layout:fixed}.family-settlement td,.family-settlement th{overflow-wrap:anywhere}.family-settlement tbody tr:last-child{background:#e5f1e9;font-weight:800}.family-settlement tbody tr:last-child td{font-size:16px;color:#175749}.family-settlement td:nth-child(n+3),.family-settlement th:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}@media print{.family-settlement tbody tr:last-child td{font-size:11pt}}
 
 .comparison-drawer{margin:16px 0 20px;border:1px solid #adc4b9;border-radius:10px;background:#fff;padding:0}.comparison-drawer>summary{padding:17px 20px;font-size:18px;font-weight:700;color:#175749;cursor:pointer}.comparison-drawer>summary span{font-size:14px;font-weight:400;margin-left:14px;color:#526d60}.comparison-drawer #switch-comparison{margin:0;border:0;box-shadow:none}.comparison-drawer[open]>summary{border-bottom:1px solid #d3dfd7}@media(max-width:650px){.comparison-drawer>summary span{display:block;margin:6px 0 0 18px}}
+/* 제휴카드 할인 (2026-12-10) */
+.partner-card-fields{margin:12px 0;padding:10px 12px;border:1px solid #e0b84f;border-radius:10px;background:#fffaf0}
+.partner-card-fields>summary{cursor:pointer;font-weight:700}
+.partner-card-fields>summary span{font-weight:400;font-size:.85em;color:#6b5a2a;margin-left:6px}
+.partner-card-fields label{display:block;margin-top:8px}
+.partner-card-line{font-weight:600}

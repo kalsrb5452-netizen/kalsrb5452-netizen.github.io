@@ -5,7 +5,7 @@ const devicePriceRows=[
  ['아이폰18프로맥스',2190000,[178,154,141,149,132,162],true],
  ['아이폰 듀오',3290000,[248,239,241,244,253,254]],
  ['플립8',1683000,[41,50,51,36,23,27]],
- ['폴드8 와이드',2278000,[103,85,88,90,86,79]],
+ ['폴드8 와이드',2278000,[103,85,83,85,86,79]],
  ['폴드8 울트라',2577000,[130,139,141,126,113,117]],
  ['S26',1254000,[-4,1,-24,-17,-35,-17]],
  ['S26+',1452000,[16,21,6,19,-15,16]],
@@ -19,6 +19,86 @@ const devicePriceRows=[
  ['플립7',1485000,[51,80,85,85,86,86]],
  ['폴드7',2379300,[143,167,174,174,175,92]]
 ];
+// 제휴카드 결합 시세: 울산점 피땀 미리보기 시세표 E86(제휴카드 할인) 체크 켜짐 때의 표시값(만원).
+// 견적에서는 카드 적용 마진 차이 계산(partnerCardMarginAdd)에만 쓴다. 기본 기기값은 위 devicePriceRows(체크 꺼짐 표시값).
+const devicePriceCardRows={
+ '아이폰18프로':[47,60,28,36,20,50],
+ '아이폰18프로맥스':[128,104,91,99,82,112],
+ '아이폰 듀오':[198,189,191,194,203,204],
+ '플립8':[-4,5,6,-9,-22,-18],
+ '폴드8 와이드':[58,40,38,40,41,34],
+ '폴드8 울트라':[85,94,96,81,68,72],
+ 'S26':[-49,-44,-69,-62,-80,-62],
+ 'S26+':[-29,-24,-39,-26,-60,-29],
+ 'S26울트라':[5,10,-4,9,-25,6],
+ 'S26FE':[-35,-34,-30,-30,-31,-29],
+ '아이폰17 NP':[11,-2,-15,-7,-17,17],
+ '아이폰17에어':[0,6,-8,8,-6,28],
+ '아이폰17프로':[44,36,23,26,14,48],
+ '아이폰17프로맥스':[114,107,86,89,86,110],
+ '아이폰17E (KT 공시)':[50,45,0,0,41,41],
+ '플립7':[6,35,40,40,41,41],
+ '폴드7':[98,122,129,129,130,47]
+};
+// 제휴카드 선택 목록: 울산점 피땀 미리보기(1vKGEDjAtQ4vPNJsQlTTvuwgVbWQkURLH9PsffhRcqzM) '시세 상세내역' A3:C42, 2026-12-11 읽음.
+// tiers = [전월실적 기준(원), 월 할인(원)]. 프로모션이 있으면 '전월실적별 할인(기본+추가)', 없으면 기본할인. 24개월 합계 = 월 할인 × 24(부가세 제외 없음).
+// months36: 시트에 36개월 할인/할부가 함께 적힌 카드(견적은 24개월 합계만 반영). 제외 카드는 partnerCardRatesExcluded 참고.
+const partnerCardRates={
+ 'SKT':[
+  {id:'SKT-4',row:4,name:"T 라이트 KB국민카드",short:"T 라이트 KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,25000],[700000,26000],[1000000,27000]]},
+  {id:'SKT-5',row:5,name:"T나는혜택 삼성카드",short:"T나는혜택 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
+  {id:'SKT-6',row:6,name:"T라이트 삼성카드 (※갤럭시 전용)",short:"T라이트 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},
+  {id:'SKT-7',row:7,name:"T PREMIUM 삼성카드 (AMEX)",short:"T PREMIUM 삼성카드 (AMEX)",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[800000,35000],[1600000,50000],[2500000,70000]],months36:true},
+  {id:'SKT-8',row:8,name:"현대카드 M Edition3 (라이트할부형 2.0)",short:"현대카드 M Edition3 (라이트할부형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
+  {id:'SKT-9',row:9,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
+  {id:'SKT-10',row:10,name:"신한 파인애플카드 (※아이폰 전용)",short:"신한 파인애플카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]],months36:true},
+  {id:'SKT-11',row:11,name:"T라이트 신한카드",short:"T라이트 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]]},
+  {id:'SKT-12',row:12,name:"SK T&LIFE 신한카드",short:"SK T&LIFE 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,19000],[700000,20000],[1200000,21000]]},
+  {id:'SKT-13',row:13,name:"NH농협 T라이트카드",short:"NH농협 T라이트카드",issuer:"농협카드",kind:"프로모션(기본+추가)",tiers:[[400000,23000],[800000,29000]]},
+  {id:'SKT-14',row:14,name:"T라이트 우리카드",short:"T라이트 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,21000],[800000,26000],[1200000,28000]]},
+  {id:'SKT-15',row:15,name:"T라이트 롯데카드",short:"T라이트 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[500000,35000],[1000000,36000]]}
+ ],
+ 'KT':[
+  {id:'KT-17',row:17,name:"KT 할부 Plus KB국민카드",short:"KT 할부 Plus KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,25000],[700000,26000],[1000000,27000]]},
+  {id:'KT-18',row:18,name:"KT 삼성카드",short:"KT 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
+  {id:'KT-19',row:19,name:"KT 할부 S 삼성카드",short:"KT 할부 S 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},
+  {id:'KT-20',row:20,name:"KT 가족만족 할부 신한카드",short:"KT 가족만족 할부 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]]},
+  {id:'KT-21',row:21,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
+  {id:'KT-22',row:22,name:"현대카드 M Edition3 (청구할인형 2.0)",short:"현대카드 M Edition3 (청구할인형 2.0)",issuer:"현대카드",kind:"기본할인(프로모션 없음)",tiers:[[1000000,22000],[1500000,40000]],months36:true},
+  {id:'KT-23',row:23,name:"현대카드 M Edition3 (청구할인형)",short:"현대카드 M Edition3 (청구할인형)",issuer:"현대카드",kind:"기본할인(프로모션 없음)",tiers:[[300000,13000],[700000,18000]]},
+  {id:'KT-24',row:24,name:"KT 할부 롯데카드",short:"KT 할부 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[500000,35000],[1000000,36000]]},
+  {id:'KT-25',row:25,name:"KT SUPER DC BC 바로카드",short:"KT SUPER DC BC 바로카드",issuer:"BC카드",kind:"프로모션(기본+추가)",tiers:[[400000,13000],[800000,14000],[1200000,15000]]},
+  {id:'KT-26',row:26,name:"KT 할부 Plus NH농협카드",short:"KT 할부 Plus NH농협카드",issuer:"농협카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,24000],[1200000,27000]]},
+  {id:'KT-27',row:27,name:"KT Plus 우리카드",short:"KT Plus 우리카드",issuer:"우리카드",kind:"기본할인(프로모션 없음)",tiers:[[400000,10000],[800000,15000],[1200000,20000]]},
+  {id:'KT-28',row:28,name:"KT 36 Plus 우리카드",short:"KT 36 Plus 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,21000],[800000,26000],[1200000,28000]],months36:true}
+ ],
+ 'LG U+':[
+  {id:'LGU-30',row:30,name:"LGU+ 라이트할부 ‖ KB국민카드",short:"LGU+ 라이트할부 KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,25000],[700000,26000],[1000000,27000]]},
+  {id:'LGU-31',row:31,name:"LG U+ 삼성카드",short:"LG U+ 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
+  {id:'LGU-32',row:32,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
+  {id:'LGU-33',row:33,name:"LG U+ 애플리즘 신한카드 (※아이폰 전용)",short:"LG U+ 애플리즘 신한카드",issuer:"신한카드",kind:"기본할인(프로모션 없음)",tiers:[[300000,10000],[700000,15000]]},
+  {id:'LGU-34',row:34,name:"스마트플랜 Plus 신한카드",short:"스마트플랜 Plus 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]]},
+  {id:'LGU-35',row:35,name:"LG U+ Bora 신한카드 BigPlus",short:"LG U+ Bora 신한카드 BigPlus",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,24000]]},
+  {id:'LGU-36',row:36,name:"더 심플 하나카드",short:"더 심플 하나카드",issuer:"하나카드",kind:"기본할인(프로모션 없음)",tiers:[[300000,10000],[800000,15000]]},
+  {id:'LGU-38',row:38,name:"LG U+ X 36 우리카드",short:"LG U+ X 36 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,21000],[800000,26000],[1200000,28000]],months36:true},
+  {id:'LGU-39',row:39,name:"LG U+ X 우리카드",short:"LG U+ X 우리카드",issuer:"우리카드",kind:"기본할인(프로모션 없음)",tiers:[[400000,10000],[800000,15000],[1200000,20000]],months36:true},
+  {id:'LGU-40',row:40,name:"LG U+ 라이트 삼성카드",short:"LG U+ 라이트 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},
+  {id:'LGU-41',row:41,name:"LG U+ X LOCA 라이트할부",short:"LG U+ X LOCA 라이트할부",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[500000,34000],[1000000,35000]]},
+  {id:'LGU-42',row:42,name:"LG U+ X LOCA 롯데카드",short:"LG U+ X LOCA 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[300000,21000],[700000,22000],[1200000,23000]]}
+ ]
+};
+const partnerCardRatesExcluded=[{"carrier": "LGU", "row": 37, "name": "U+Family 하나카드", "reason": "시트 기본할인 없음(-), 프로모션은 통신요금 비례 \"최대\" 금액이라 고정 할인액이 없음"}];
+// 예전 '제휴카드 결합 시세 적용' 체크(conditions.partnerCardPrice)는 피땀 시세표에서 고른 KB국민카드 최저 구간(24개월 600,000원)으로 읽는다.
+const partnerCardLegacyDefault={'SKT':'SKT-4','KT':'KT-17','LG U+':'LGU-30'},partnerCardLegacyTotal=600000;
+// 피땀 시세표 E86 체크가 켜지면 마진이 5(일부 10)→20만원으로 바뀐다. 카드를 고르면 그 차이(KB 결합 시세 − 결합 전 시세 + 60만원, 칸별)를 더하고 고른 카드 24개월 합계를 뺀다.
+// false로 바꾸면 결합 전 시세 − 카드 24개월 합계만 계산한다(이때 KB 선택값은 예전 결합 시세보다 15만원(아이폰18프로·프로맥스·듀오 10만원) 낮아진다).
+const partnerCardSheetMargin=true;
+function partnerCardMarginAdd(model,cell){const card=devicePriceCardRows[model],row=devicePriceRows.find(r=>r[0]===model);if(!partnerCardSheetMargin||!card||!row||card[cell]==null||row[2][cell]==null)return 0;return card[cell]*10000-row[2][cell]*10000+partnerCardLegacyTotal;}
+function partnerCardTierLabel(t){return '전월 '+(t[0]/10000)+'만원 이상 월 '+money(t[1]);}
+function partnerCardChoice(member,index){const d=member?.device,list=partnerCardRates[carriers[index]]||[],card=list.find(c=>c.id===d?.['card_'+index]);if(!card)return null;const ti=Math.min(card.tiers.length-1,Math.max(0,Number(d['cardTier_'+index])||0)),tier=card.tiers[ti];return {card,tierIndex:ti,tier,monthly:tier[1],total:tier[1]*24};}
+function partnerCardEligible(member){const d=member?.device;return !!(d?.model&&d.model!=='보급형'&&d.capacity!=='512'&&devicePriceCardRows[d.model]);}
+function migratePartnerCardState(st){if(!st?.conditions?.partnerCardPrice){if(st?.conditions)delete st.conditions.partnerCardPrice;return st;}(st.members||[]).forEach(m=>{if(!m.device)return;carriers.forEach((c,i)=>{if(!m.device['card_'+i]){m.device['card_'+i]=partnerCardLegacyDefault[c];m.device['cardTier_'+i]='0';}});});delete st.conditions.partnerCardPrice;return st;}
+function partnerCardTierOptions(member,index){const ch=partnerCardChoice(member,index);return ch?ch.card.tiers.map((t,i)=>'<option value="'+i+'">'+(t[0]/10000)+'만원↑ 월 '+money(t[1])+' · 24개월 '+money(t[1]*24)+'</option>').join(''):'<option value="0">카드를 먼저 고르세요</option>';}
 // null = 그 통신사 시세표 칸이 비어 있음(오늘 시세 없음). 0원으로 계산하지 않는다.
 // Official eligibility checked 2026-11-18; maintenance months are store conditions.
 function deviceInsurance(member,index,day=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})){
@@ -63,8 +143,7 @@ function deviceAddonSurcharge(member,index){
  const items=rules.filter(r=>!r[2]).map(([name,amount])=>({name,amount}));
  return {items,total:items.reduce((s,i)=>s+i.amount,0)};
 }
-// 제휴카드 할인: 가족 구성원별 입력(member.device.partnerCard, 원). 할부 추가금 전 기기값에서 빼고, 마이너스면 그 절댓값을 그 구성원의 익월 송금액으로 본다.
-function partnerCardAmount(member){return Math.max(0,Math.round(Number(member?.device?.partnerCard)||0));}
+// 제휴카드 할인: 2026-12-11 16:00 사장님 지시로 직접 입력 칸(member.device.partnerCard)은 없앴다. 예전 견적에 값이 남아 있어도 계산하지 않는다.
 function deviceQuote(member,index){
  const d=member.device;
  if(!d?.model)return null;
@@ -72,11 +151,14 @@ function deviceQuote(member,index){
  const row=budget?['보급형',0]:devicePriceRows.find(row=>row[0]===d.model);
  if(!row)return {missing:true,unavailable:true};
  const change=member.carrier===carriers[index]?'change':'move';
- if(!budget&&d.capacity!=='512'&&row[2][index*2+(change==='change'?1:0)]==null)return {missing:true,unavailable:true};
- const baseCash=budget?(d['budgetCash_'+index]==null||d['budgetCash_'+index]===''?0:Number(d['budgetCash_'+index])):d.capacity==='512'?(d['custom512_'+index]==null||d['custom512_'+index]===''?null:Number(d['custom512_'+index])):row[2][index*2+(change==='change'?1:0)]*10000;
+ const cell=index*2+(change==='change'?1:0),choice=!budget&&partnerCardEligible(member)?partnerCardChoice(member,index):null;
+ if(!budget&&d.capacity!=='512'&&row[2][cell]==null)return {missing:true,unavailable:true};
+ let baseCash=budget?(d['budgetCash_'+index]==null||d['budgetCash_'+index]===''?0:Number(d['budgetCash_'+index])):d.capacity==='512'?(d['custom512_'+index]==null||d['custom512_'+index]===''?null:Number(d['custom512_'+index])):row[2][cell]*10000;
  if(baseCash===null||!Number.isFinite(baseCash))return {missing:true,budget};
- const surcharge=deviceAddonSurcharge(member,index),partnerCard=partnerCardAmount(member);
- const cash=baseCash+surcharge.total-partnerCard;
+ const offCash=baseCash,cardMargin=choice?partnerCardMarginAdd(row[0],cell):0,partnerCard=choice?choice.total:0;
+ if(choice)baseCash=offCash+cardMargin-partnerCard;
+ const surcharge=deviceAddonSurcharge(member,index);
+ const cash=baseCash+surcharge.total;
  const selection=selectionTerm(member.options[index])>0;
  if(!budget&&selection!==!!row[3])return {agreementIssue:true,selection:!!row[3]};
  const term=Number(d.term)||0;
@@ -95,17 +177,18 @@ function deviceQuote(member,index){
    payments.push(payment);
    balance-=payment-interest;
  }
- return {model:budget?(String(d.budgetModel||'').trim()||'모델명 미입력'):row[0],capacity:d.capacity,change,term,cash,baseCash,surcharge,installmentSurcharge,partnerCard,budgetSupport,principal,payout,payments,
+ return {cardPrice:!!choice,card:choice,offCash,cardMargin,model:budget?(String(d.budgetModel||'').trim()||'모델명 미입력'):row[0],capacity:d.capacity,change,term,cash,baseCash,surcharge,installmentSurcharge,partnerCard,budgetSupport,principal,payout,payments,
    fee:payments.reduce((a,b)=>a+b,0)- (term?principal:0),selection:budget?selection:!!row[3]};
 }
-function partnerCardLine(d){return d?.partnerCard?'제휴카드 할인 −'+money(d.partnerCard):'';}
+// 한 줄 유지용 짧은 줄(카드 이름은 partnerCardNote 줄에 표시).
+function partnerCardLine(d){return d?.card?'제휴카드 −'+money(d.partnerCard)+' 반영':'';}
 function partnerCardTotal(members,index){return members.reduce((total,m)=>total+(deviceQuote(m,index)?.partnerCard||0),0);}
 // 제휴카드 할인이 1원이라도 들어간 견적에는 카드사 문의 멘트를 반드시 붙인다(2026-12-10 사장님 지시). 할인이 0이면 빈 문자열.
 const partnerCardInquiryText='카드 혜택은 발급 전 카드사에 꼭 문의하세요.';
 function partnerCardInquiry(members,index){return partnerCardTotal(members,index)>0?partnerCardInquiryText:'';}
 // 통신사별 제휴카드 안내(손님 출력용) 버튼 3개. 새 탭으로 partner-card-info.html 을 연다. 월 갱신은 partner-cards/list.js 한 곳만 고친다.
 function partnerCardGuideButtons(){return '<div class="partner-card-guide"><span>손님께 드릴 제휴카드 안내 출력</span>'+[['skt','SKT'],['kt','KT'],['lgu','LG U+']].map(c=>'<a class="outline" href="partner-card-info.html?c='+c[0]+'" target="_blank" rel="noopener" data-partner-card-guide="'+c[0]+'">'+c[1]+' 제휴카드 안내</a>').join('')+'</div>';}
-function partnerCardNote(members,index){const parts=members.map((m,i)=>{const d=deviceQuote(m,index);return d?.partnerCard?'가족 '+(i+1)+' −'+money(d.partnerCard):'';}).filter(Boolean);return parts.length?'제휴카드 할인 '+parts.join(' / ')+' · 각 회선 기기값에서 차감':'';}
+function partnerCardNote(members,index){const parts=members.map((m,i)=>{const d=deviceQuote(m,index);return d?.card?'가족 '+(i+1)+' '+d.card.card.short+' 월 '+money(d.card.monthly)+'×24 = −'+money(d.partnerCard):'';}).filter(Boolean);return parts.length?'제휴카드 할인 '+parts.join(' / ')+' · 각 회선 기기값에 반영':'';}
 function deviceControls(member){
  const d=member.device??={model:'',capacity:'256',change:'move',term:'0',custom512_0:'',custom512_1:'',custom512_2:''};
  return '<details class="device-fields"><summary>기기 선택 · 완납 / 할부</summary><p class="hint">시세 적용일 '+devicePriceDate+' · 할부 추가금 완납금액의 10% · 연 5.9% · 512GB 가격은 미가입 추가금을 더하기 전 기준가를 원 단위로 입력</p><div class="fields">'+
@@ -113,7 +196,7 @@ function deviceControls(member){
  choose('용량','capacity',[['128','128GB (보급형)'],['256','256GB'],['512','512GB']])+
  '<p class="hint">개통 유형은 현재 통신사 기준 자동 적용: 현재 통신사는 기기변경, 다른 통신사는 번호이동</p>'+
  choose('납부 방식','term',[['0','완납'],['24','24개월'],['30','30개월'],['36','36개월']])+
- carriers.map((carrier,i)=>'<label>'+carrier+' 512GB 완납 가격 (원)<input type="number" step="1" data-key="custom512_'+i+'"></label>').join('')+'</div><div class="budget-device-panel" hidden><h4>보급형 · 개통 / 유지 후 요금제 직접 선택</h4><label>모델명<input type="text" data-key="budgetModel" maxlength="80" placeholder="예: 갤럭시 A36"></label><p class="hint">첫 6개월 요금제와 이후 요금제만 선택해도 견적을 볼 수 있습니다. 완납 기준가를 비우면 0원 기준으로 계산하며, 실제 기기값이 있으면 입력하세요. 일반 파손보험이 자동 선택됩니다. 필요한 경우 통신사별 설정에서 변경할 수 있습니다. 보급형은 보험·부가서비스 미가입 추가금이 없습니다. 할부 선택 시 원금의 10% 추가금과 연 5.9% 이자는 반영됩니다.</p><div class="fields">'+carriers.map((carrier,i)=>'<div data-budget="'+i+'"><strong>'+carrier+'</strong><label>첫 6개월 개통 요금제<select data-budget-initial="'+i+'">'+option('','직접 선택해 주세요')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>6개월 이후 변경 요금제<select data-budget-after="'+i+'">'+option('','자동 추천 요금제')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>보급형 완납 기준가 (원)<input type="number" step="1" data-budget-cash="'+i+'"></label><label>고객 지급 지원금 (원)<input type="number" min="0" step="1" data-budget-support="'+i+'" placeholder="예: 100000"></label><small>기기값·월요금과 별도 지급하며 총비용에서 1회 차감합니다.</small></div>').join('')+'</div></div><p class="hint">마이너스 금액은 고객 지급액입니다. 할부는 양수인 완납금액에 10%를 더한 금액을 기준으로 계산합니다. 마이너스 지급금에는 추가하지 않습니다.</p><details class="partner-card-fields"'+(partnerCardAmount(member)?' open':'')+'><summary>제휴카드 할인 <span>누르면 이 회선 할인액을 입력할 수 있어요</span></summary><label>제휴카드 할인액 (원)<input type="number" min="0" step="1" data-key="partnerCard" placeholder="예: 540000"></label><p class="hint">이 회선 기기값(할부 추가금 전)에서 뺍니다. 기기값보다 크면 남는 금액을 이 회선 익월 송금액으로 드립니다. 비워 두면 0원입니다.</p></details>'+partnerCardGuideButtons()+'<div class="device-preview" aria-live="polite"></div><div class="device-insurance-preview" aria-live="polite"></div></details>';
+ carriers.map((carrier,i)=>'<label>'+carrier+' 512GB 완납 가격 (원)<input type="number" step="1" data-key="custom512_'+i+'"></label>').join('')+'</div><div class="budget-device-panel" hidden><h4>보급형 · 개통 / 유지 후 요금제 직접 선택</h4><label>모델명<input type="text" data-key="budgetModel" maxlength="80" placeholder="예: 갤럭시 A36"></label><p class="hint">첫 6개월 요금제와 이후 요금제만 선택해도 견적을 볼 수 있습니다. 완납 기준가를 비우면 0원 기준으로 계산하며, 실제 기기값이 있으면 입력하세요. 일반 파손보험이 자동 선택됩니다. 필요한 경우 통신사별 설정에서 변경할 수 있습니다. 보급형은 보험·부가서비스 미가입 추가금이 없습니다. 할부 선택 시 원금의 10% 추가금과 연 5.9% 이자는 반영됩니다.</p><div class="fields">'+carriers.map((carrier,i)=>'<div data-budget="'+i+'"><strong>'+carrier+'</strong><label>첫 6개월 개통 요금제<select data-budget-initial="'+i+'">'+option('','직접 선택해 주세요')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>6개월 이후 변경 요금제<select data-budget-after="'+i+'">'+option('','자동 추천 요금제')+frequentPlans.filter(p=>p[0]===carrier&&!p[1].includes('기존 이용')).map(p=>option(p[1],planLabel(p)+' · '+money(p[2]))).join('')+'</select></label><label>보급형 완납 기준가 (원)<input type="number" step="1" data-budget-cash="'+i+'"></label><label>고객 지급 지원금 (원)<input type="number" min="0" step="1" data-budget-support="'+i+'" placeholder="예: 100000"></label><small>기기값·월요금과 별도 지급하며 총비용에서 1회 차감합니다.</small></div>').join('')+'</div></div><p class="hint">마이너스 금액은 고객 지급액입니다. 할부는 양수인 완납금액에 10%를 더한 금액을 기준으로 계산합니다. 마이너스 지급금에는 추가하지 않습니다.</p><details class="partner-card-fields partner-card-select" open><summary>제휴카드 선택 <span>통신사별로 이 회선에서 발급할 카드를 고르면 24개월 할인액이 기기값에 반영돼요</span></summary>'+carriers.map((carrier,i)=>'<div class="partner-card-pick" data-card-carrier="'+i+'"><label>'+carrier+' 제휴카드<select data-key="card_'+i+'">'+option('','선택 안 함 (결합 전 시세)')+(partnerCardRates[carrier]||[]).map(c=>option(c.id,c.short+' · 24개월 '+money(c.tiers[0][1]*24)+(c.tiers.length>1?'~':''))).join('')+'</select></label><label class="partner-card-tier">'+carrier+' 전월실적 구간<select data-key="cardTier_'+i+'">'+partnerCardTierOptions(member,i)+'</select></label></div>').join('')+'<p class="hint">카드 목록·금액: 울산점 피땀 시세 상세내역(2026-12-11). 기본은 가장 낮은 전월실적 구간입니다. 카드를 고르면 피땀 시세표 제휴카드 적용 때처럼 마진 차이도 함께 반영됩니다. 512GB·보급형은 카드 할인이 반영되지 않습니다.'+(partnerCardRatesExcluded.length?' 목록 제외: '+partnerCardRatesExcluded.map(x=>x.name+'(고정 할인액 없음)').join(', ')+'.':'')+'</p></details>'+partnerCardGuideButtons()+'<div class="device-preview" aria-live="polite"></div><div class="device-insurance-preview" aria-live="polite"></div></details>';
 }
 function quotePayout(result,members){
  const mobile=members.reduce((total,m)=>total+(deviceQuote(m,result.index)?.payout||0),0)+(result.simSupport||0);
@@ -139,7 +222,7 @@ function deviceGuide(result,members){
   return '<div class="device-quote-card"><div class="sectionhead"><strong>가족 '+(i+1)+' · '+esc(d.model)+' '+esc(d.capacity)+'GB</strong><span class="quote-chip">'+(d.change==='change'?'기기변경':'번호이동')+' · '+(d.term?d.term+'개월 할부':'완납')+'</span></div><div class="device-quote-money"><div><span>'+(d.term?'할부원금':'기기 완납금액')+'</span><strong>'+money(d.principal)+'</strong></div>'+
    (d.payout?'<div class="payout"><span>고객 지급 지원금</span><strong>'+money(d.payout)+'</strong></div>':d.principal===0?'<div class="payout"><span>기기값</span><strong>0원</strong></div>':'')+
    (d.term?'<div class="payout"><span>월 할부금 · 이자 포함</span><strong>'+money(d.payments[0]||0)+'</strong></div>':'')+'</div>'+
-   '<p class="hint">기준 시세 '+money(d.baseCash)+' · '+(d.change==='change'?'기기변경':'번호이동')+' / 할부 추가금 '+money(d.installmentSurcharge)+' / 미가입 기기 추가금 '+money(d.surcharge.total)+(d.surcharge.items.length?' · '+d.surcharge.items.map(i=>esc(i.name)+' '+money(i.amount)).join(' / '):'')+'</p>'+(d.partnerCard?'<p class="partner-card-line">'+partnerCardLine(d)+'</p>':'')+
+   '<p class="hint">기준 시세 '+money(d.baseCash)+(d.cardPrice?' (제휴카드 결합 시세)':'')+' · '+(d.change==='change'?'기기변경':'번호이동')+' / 할부 추가금 '+money(d.installmentSurcharge)+' / 미가입 기기 추가금 '+money(d.surcharge.total)+(d.surcharge.items.length?' · '+d.surcharge.items.map(i=>esc(i.name)+' '+money(i.amount)).join(' / '):'')+'</p>'+(d.partnerCard?'<p class="partner-card-line">'+partnerCardLine(d)+'</p>':'')+
    (d.term?'<p class="hint">연 5.9% · 총 할부이자 '+money(d.fee)+' · '+d.term+'회 납부 후 종료 · 마지막 회차 '+money(d.payments.at(-1)||0)+'</p>':'<p class="hint">월 기기 할부금 0원 · 완납액과 지원금은 개통 시 별도 정산합니다.</p>')+bankCard+'</div>';
  }).join('');
  const payout=quotePayout(result,members),account=members.find(m=>m.payoutBank||m.payoutAccount||m.payoutHolder)||members[0];
@@ -148,6 +231,7 @@ function deviceGuide(result,members){
  return '<div class="quote-section"><h4>휴대폰 기기값 · 완납 / 할부</h4>'+cards+familySettlementGuide(result,members)+transfer+'<p class="hint">시세 '+devicePriceDate+' · 고객 지급 지원금은 시세표의 마이너스 금액 기준이며 통신사 공통지원금과는 별개입니다.</p></div>';
 }
 
+function partnerCardPreview(member){const lines=carriers.map((carrier,i)=>{const q=deviceQuote(member,i);if(!q?.card)return '';return '<li><b>'+carrier+'</b> '+esc(q.card.card.name)+' · '+partnerCardTierLabel(q.card.tier)+' × 24 = −'+money(q.partnerCard)+' → 결합 전 '+money(q.offCash)+(q.cardMargin?' + 카드 적용 마진 '+money(q.cardMargin):'')+' − '+money(q.partnerCard)+' = '+money(q.baseCash)+'</li>';}).filter(Boolean);const chosen=carriers.some((c,i)=>member.device?.['card_'+i]);if(!lines.length)return chosen&&!partnerCardEligible(member)?'<p class="partner-card-warning">512GB·보급형·시세표 밖 모델은 제휴카드 할인이 반영되지 않습니다.</p>':'';return '<ul class="partner-card-breakdown">'+lines.join('')+'</ul><p class="partner-card-line partner-card-inquiry"><b>'+partnerCardInquiryText+'</b></p>';}
 function devicePreview(member){
  if(!member.device?.model)return '<p class="hint">모델을 선택하면 완납금액과 할부금이 표시됩니다.</p>';
  const rows=carriers.map((carrier,index)=>{
@@ -159,5 +243,5 @@ function devicePreview(member){
      ...quotes.slice(1).map(q=>money(q.payments[0]||0)+'/월'+(q.payout?' · 지급 '+money(q.payout):''))];
  });
  return '<div class="scroll">'+table(['통신사','개통 유형','기준 시세 · 추가금 전','완납 · 추가금 포함','24개월','30개월','36개월'],rows)+
- '</div>'+(partnerCardAmount(member)?'<p class="partner-card-line">제휴카드 할인 −'+money(partnerCardAmount(member))+' · 3사 기기값에서 차감</p><p class="partner-card-line partner-card-inquiry"><b>'+partnerCardInquiryText+'</b></p>':'')+'<p class="hint">보험·부가서비스 미가입 기기 추가금 반영: '+carriers.map((c,i)=>c+' '+money(deviceAddonSurcharge(member,i).total)).join(' / ')+'. 할부 추가금 완납금액의 10%와 연 5.9% 포함. 마지막 회차는 원 단위 조정됩니다.</p>';
+ '</div>'+partnerCardPreview(member)+'<p class="hint">보험·부가서비스 미가입 기기 추가금 반영: '+carriers.map((c,i)=>c+' '+money(deviceAddonSurcharge(member,i).total)).join(' / ')+'. 할부 추가금 완납금액의 10%와 연 5.9% 포함. 마지막 회차는 원 단위 조정됩니다.</p>';
 }

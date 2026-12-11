@@ -367,6 +367,7 @@ function members(){
     deviceBlock.querySelectorAll('[data-budget-cash]').forEach(field=>{const j=Number(field.dataset.budgetCash);field.value=m.device['budgetCash_'+j]??'';field.oninput=()=>{m.device['budgetCash_'+j]=field.value===''?'':Number(field.value);render();};field.onchange=()=>{m.device['budgetCash_'+j]=field.value===''?'':Number(field.value);};});
     deviceBlock.querySelectorAll('[data-budget-support]').forEach(field=>{const j=Number(field.dataset.budgetSupport);field.value=m.device['budgetSupport_'+j]??'';field.oninput=()=>{m.device['budgetSupport_'+j]=Math.max(0,Math.round(Number(field.value)||0));render();};});
     bind(deviceBlock,m.device,key=>{
+      if(key.startsWith('card_')){const i=key.slice(5);m.device['cardTier_'+i]='0';const tier=deviceBlock.querySelector('select[data-key="cardTier_'+i+'"]');tier.innerHTML=partnerCardTierOptions(m,Number(i));tier.value='0';}
       if(key==='model'||key==='change'){
         carriers.forEach((_,index)=>{m.device['custom512_'+index]='';});
         deviceBlock.querySelectorAll('input[data-key^="custom512_"]').forEach(field=>{field.value='';});
@@ -925,6 +926,7 @@ function render(){
     deviceBlock.querySelector('select[data-key=capacity] option[value="128"]').disabled=!budget;
     deviceBlock.querySelectorAll('[data-key^="custom512_"]').forEach(field=>{field.closest('label').hidden=budget;});
     deviceBlock.querySelectorAll('[data-budget-initial]').forEach(field=>{field.value=member.options[Number(field.dataset.budgetInitial)].initial;});
+    deviceBlock.querySelectorAll('.partner-card-pick').forEach(pick=>{const i=Number(pick.dataset.cardCarrier),ch=partnerCardChoice(member,i);pick.querySelector('.partner-card-tier').hidden=!ch||ch.card.tiers.length<2;});
 
     el.querySelectorAll('[data-sim]').forEach(block=>{block.querySelector('input').disabled=!!member.device?.model||member.carrier===carriers[Number(block.dataset.sim)];});
     const preview=el.querySelector('.device-preview');
@@ -1035,7 +1037,7 @@ $('reset').onclick=()=>{if(confirm('현재 입력을 지우고 새 상담을 시
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;document.querySelectorAll('[data-scope]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 let restoredQuote=null;
 if(location.hash.startsWith('#quote=')){
- try{restoredQuote=QuoteTransfer.decode(location.hash.slice(7));state=restoredQuote.state;scope=restoredQuote.scope;}
+ try{restoredQuote=QuoteTransfer.decode(location.hash.slice(7));state=migratePartnerCardState(restoredQuote.state);scope=restoredQuote.scope;}
  catch(error){alert('견적을 불러오지 못했습니다. '+error.message);}
  history.replaceState(null,'',location.pathname+location.search);
 }

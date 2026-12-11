@@ -6,3 +6,12 @@
 .quote-months tbody tr:last-child{background:var(--light);font-weight:700}
 .tv-row{border-left:3px solid var(--line);padding:8px 10px;margin:7px 0}.tv-row strong{font-size:12px}
 #bundle-warning{max-width:min(92vw,460px);border:1px solid var(--line);border-radius:14px;padding:22px;color:var(--ink);box-shadow:0 12px 46px #0003}#bundle-warning::backdrop{background:#102c3866}#bundle-warning form{text-align:right;margin-top:15px}.bundle-notice{padding:8px 12px;border:1px solid #d4a44b;border-radius:8px;background:#fff6df;color:#5c3b00;break-inside:avoid}.bundle-notice ul,#bundle-warning ul{margin:6px 0;padding-left:19px}@media print{#bundle-warning{display:none}}
+
+/* 제휴카드 결합 시세 선택 (2026-12-11 미리보기) */
+.partner-card-warning{margin:8px 0;padding:8px 10px;border:1px solid #d64545;border-radius:8px;background:#fff1f1;color:#8a1f1f;overflow-wrap:anywhere}
+/* 제휴카드 선택 (2026-12-11 16시 미리보기) */
+.partner-card-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 12px;margin-top:8px;padding-top:8px;border-top:1px dashed #e0b84f}
+.partner-card-pick select{width:100%;max-width:100%;min-width:0}
+.partner-card-pick label{min-width:0}
+.partner-card-breakdown{margin:8px 0;padding-left:18px;font-size:.9em;overflow-wrap:anywhere}
+@media print{.partner-card-select,.partner-card-pick,.partner-card-breakdown,.partner-card-warning{display:none!important}}

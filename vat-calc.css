@@ -1,0 +1,60 @@
+/* 부가세 계산기 (2026-12-18 사장님 지시) - 기존 화면·인쇄물과 분리된 독립 스타일 */
+#vat-calc-open { font-weight: 700; }
+#vat-calc-dialog {
+  width: min(440px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid #d3e2da;
+  border-radius: 18px;
+  background: #fff;
+  color: #10281f;
+  box-shadow: 0 18px 50px rgba(16, 40, 32, .25);
+  box-sizing: border-box;
+}
+#vat-calc-dialog::backdrop { background: rgba(16, 40, 32, .45); }
+#vat-calc-dialog * { box-sizing: border-box; }
+.vat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 18px 10px; }
+.vat-head h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; color: #0e3d32; }
+.vat-close { border: 1px solid #d3e2da; background: #fff; color: #145445; border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font: inherit; }
+.vat-body { padding: 0 18px 18px; }
+.vat-tabs { display: flex; gap: 6px; background: #f1f6f3; border-radius: 12px; padding: 4px; margin-bottom: 14px; }
+.vat-tab { flex: 1 1 0; min-width: 0; border: 0; background: transparent; color: #3b5a4e; border-radius: 9px; padding: 9px 6px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: normal; line-height: 1.3; }
+.vat-tab[aria-selected="true"] { background: #0e3d32; color: #fff; box-shadow: 0 1px 3px rgba(16,40,32,.2); }
+.vat-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #145445; }
+.vat-input-wrap { position: relative; }
+#vat-calc-input {
+  width: 100%; font: inherit; font-size: 24px; font-weight: 800; text-align: right;
+  padding: 10px 40px 10px 12px; border: 2px solid #9fc4b4; border-radius: 12px; color: #10281f; background: #fff;
+  letter-spacing: -.01em;
+}
+#vat-calc-input:focus { outline: none; border-color: #0e3d32; box-shadow: 0 0 0 3px rgba(14,61,50,.12); }
+.vat-unit { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #3b5a4e; font-weight: 700; }
+.vat-hint { margin: 6px 0 10px; font-size: 12.5px; color: #5d756b; }
+.vat-quick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.vat-quick button { flex: 1 1 auto; border: 1px solid #d3e2da; background: #f7fbf9; color: #145445; border-radius: 999px; padding: 7px 10px; min-height: 36px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.vat-quick button:hover { background: #eef7f2; }
+.vat-results { border: 1px solid #e1ebe6; border-radius: 14px; overflow: hidden; }
+.vat-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-top: 1px solid #eef3f0; }
+.vat-row:first-child { border-top: 0; }
+.vat-row-main { background: #f1faf5; }
+.vat-name { font-size: 14px; font-weight: 700; color: #24493c; min-width: 0; }
+.vat-right { display: flex; align-items: center; gap: 8px; flex: none; }
+.vat-value { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vat-row-main .vat-value { font-size: 26px; color: #0e3d32; letter-spacing: -.02em; }
+.vat-row-total .vat-value { color: #145445; }
+.vat-sub { display: block; font-weight: 500; font-size: 12px; color: #5d756b; margin-top: 3px; }
+.vat-copy { border: 1px solid #9fc4b4; background: #fff; color: #145445; border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.vat-check { margin: 10px 0 0; font-size: 12.5px; color: #3b5a4e; min-height: 1.2em; }
+.vat-check.bad { color: #b42318; }
+@media (max-width: 420px) {
+  .vat-head { padding: 14px 14px 8px; }
+  .vat-body { padding: 0 14px 14px; }
+  .vat-tab { font-size: 13px; }
+  #vat-calc-input { font-size: 22px; }
+  .vat-row-main .vat-value { font-size: 22px; }
+}
+@media print {
+  #vat-calc-open, #vat-calc-dialog { display: none !important; }
+}

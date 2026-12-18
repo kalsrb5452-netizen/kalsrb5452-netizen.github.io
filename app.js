@@ -370,7 +370,8 @@ function members(){
       if(key.startsWith('card_')){const i=key.slice(5);m.device['cardTier_'+i]='0';const tier=deviceBlock.querySelector('select[data-key="cardTier_'+i+'"]');tier.innerHTML=partnerCardTierOptions(m,Number(i));tier.value='0';}
       if(key==='model'||key==='change'){
         carriers.forEach((_,index)=>{m.device['custom512_'+index]='';});
-        deviceBlock.querySelectorAll('input[data-key^="custom512_"]').forEach(field=>{field.value='';});
+        m.device.upsell512='';
+        const up=deviceBlock.querySelector('input[data-key="upsell512"]');if(up)up.value='';
       }
       if(key==='model'||key==='capacity'){
         applyDeviceInsurance(m);
@@ -924,7 +925,7 @@ function render(){
     const budget=member.device?.model==='보급형',deviceBlock=el.querySelector('.device-fields');
     deviceBlock.querySelector('.budget-device-panel').hidden=!budget;
     deviceBlock.querySelector('select[data-key=capacity] option[value="128"]').disabled=!budget;
-    deviceBlock.querySelectorAll('[data-key^="custom512_"]').forEach(field=>{field.closest('label').hidden=budget;});
+    deviceBlock.querySelectorAll('[data-key="upsell512"]').forEach(field=>{field.closest('label').hidden=budget||member.device?.capacity!=='512';});
     deviceBlock.querySelectorAll('[data-budget-initial]').forEach(field=>{field.value=member.options[Number(field.dataset.budgetInitial)].initial;});
     deviceBlock.querySelectorAll('.partner-card-pick').forEach(pick=>{const i=Number(pick.dataset.cardCarrier),ch=partnerCardChoice(member,i);pick.querySelector('.partner-card-tier').hidden=!ch||ch.card.tiers.length<2;});
 

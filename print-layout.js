@@ -115,6 +115,17 @@
       }
       if (end > plan) wrap(plan, end, 'print-keep-plan');
     }
+    // 2026-12-19 20:03 사장님 지시: '기간별 실제 월 납부액'(제목 + 표 + 하단 안내)은 한 장에 들어가면
+    // 앞 장 끝에 1~2줄만 걸치지 않고 통째로 한 장에 둔다. 한 장보다 크면 기존 방식으로 나눈다.
+    const pay = result.findIndex(el => /기간별 실제 월 납부액$/.test(headText(el)));
+    if (pay >= 0) {
+      let end = pay;
+      for (let j = pay + 1; j < result.length; j++) {
+        const el = result[j];
+        if (!headText(el) && (el.querySelector?.('.pv-payment-stages') || el.matches?.('.pv-payment-stages'))) end = j; else break;
+      }
+      wrap(pay, end, 'print-keep-payment');
+    }
     return result;
   }
   async function prepare(mode) {

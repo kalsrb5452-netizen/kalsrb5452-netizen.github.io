@@ -728,3 +728,26 @@
     color: #111 !important;
   }
 }
+
+/* 고객제안서 '기간별 실제 월 납부액'을 한 쪽에 묶은 뒤, 5회선에서 비교 박스만 다음 쪽에 따로 남지 않게
+   표 줄 간격만 조금 줄인다(글자 크기는 그대로) (2026-12-19 20:03 사장님 지시) */
+.pv-proposal .pv-payment-stages th,
+.pv-proposal .pv-payment-stages td {
+  padding-top: 3pt;
+  padding-bottom: 3pt;
+}
+.pv-proposal .pv-payment-stages small {
+  margin-top: 2px;
+  line-height: 1.35;
+}
+@media print {
+  .pv-proposal .pv-payment-stages th,
+  .pv-proposal .pv-payment-stages td {
+    padding-top: 3pt !important;
+    padding-bottom: 3pt !important;
+  }
+  .pv-proposal .pv-payment-stages small {
+    margin-top: 2px !important;
+    line-height: 1.35 !important;
+  }
+}

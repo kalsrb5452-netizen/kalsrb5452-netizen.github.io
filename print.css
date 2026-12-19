@@ -342,6 +342,17 @@
     font-size: 13pt;
   }
 
+  /* 고객제안서 비교 박스: 인쇄에서 비교 문구 두 개가 붙어 보이던 것 수정 (2026-12-19) */
+  .pv-saving > span {
+    display: inline;
+    margin-right: 6pt;
+  }
+
+  .pv-saving > .pv-saving-sep {
+    margin: 0 8pt 0 2pt;
+    font-weight: 800;
+  }
+
   .pv-document table,
   .print-sheet table,
   .age-guide table,
@@ -702,3 +713,4 @@
     text-align: left;
   }
 }
+

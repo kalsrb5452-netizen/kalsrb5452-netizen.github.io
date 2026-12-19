@@ -54,10 +54,13 @@
    html+='<details class="pv-details"><summary>기기값·지원금·가입 조건도 확인하기</summary>'+valid.map(x=>block(carriers[x.index],deviceRows(x,data.mobileOnly)+planRows(x))).join('')+'</details>'+valid.map(x=>paymentStages(x,data)+addonGuide(x)).join('');
   }else{
    html=head(view==='proposal'?'이 조건으로 바꾸실 수 있어요':'매달 내는 요금과 챙길 날짜',intro);
-   html+=block('기기값과 받으실 지원금',deviceRows(c,data.mobileOnly))+(view==='customer'&&(!data.mobileOnly||quotePayout(c.result,c.members).mobile>0)?block('송금받으실 계좌',c.members.map((m,i)=>'<p><b>가족 '+(i+1)+'</b> · 은행 '+esc(m.payoutBank||'________________')+' · 예금주 '+esc(m.payoutHolder||'________________')+' · 계좌번호 '+esc(m.payoutAccount||'________________________')+'</p>').join('')):'')+paymentStages(c,data);
+   html+=block('기기값과 받으실 지원금',deviceRows(c,data.mobileOnly));
+    if(view==='proposal')html+=addonGuide(c);
+    html+=(view==='customer'&&(!data.mobileOnly||quotePayout(c.result,c.members).mobile>0)?block('송금받으실 계좌',c.members.map((m,i)=>'<p><b>가족 '+(i+1)+'</b> · 은행 '+esc(m.payoutBank||'________________')+' · 예금주 '+esc(m.payoutHolder||'________________')+' · 계좌번호 '+esc(m.payoutAccount||'________________________')+'</p>').join('')):'');
+   if(view==='proposal')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c));
+   html+=paymentStages(c,data);
    if(view==='proposal'){
-    html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c);
-    const diffs=valid.filter(x=>x.index!==c.index).map(x=>{const diff=x.cost(horizon)-c.cost(horizon);return '<span>'+carriers[x.index]+'보다 <b>'+amount(Math.abs(diff))+(diff>=0?' 절약':' 더 부담')+'</b></span>';}).join('');
+    const diffs=valid.filter(x=>x.index!==c.index).map(x=>{const diff=x.cost(horizon)-c.cost(horizon);return '<span>'+carriers[x.index]+'보다 <b>'+amount(Math.abs(diff))+(diff>=0?' 절약':' 더 부담')+'</b></span>';}).join('<span class="pv-saving-sep" aria-hidden="true"> · </span>');
     html+='<div class="pv-saving"><strong>'+horizon+'개월 동안 비교하면</strong>'+diffs+'</div><p class="pv-note">요금제 변경일과 부가서비스 해지일은 매장에서 직접 연락드려 안내해 드립니다.</p>';
    }else html+=addonGuide(c)+block('이 날짜를 꼭 챙겨 주세요',schedules(c))+'<details class="pv-details"><summary>가입 상품과 할인 내역 자세히 보기</summary>'+planRows(c)+componentGuide(data,c.index,afterMonth(c))+'</details>';
   }
@@ -72,7 +75,7 @@
    if(!data.mobileOnly)html+=customerInstallation(c.index,state.conditions.tv);
    html+=customerPurchaseNotice(c.result,data.mobileOnly)+openChatCard()+reviewQrCard(c.index,c.result)+scheduleQrCard(c.index,c.result);
   }
-  const paper=document.createElement('div');paper.innerHTML='<div class="quote-page pv-document" data-fit-one-page="false">'+html+foot+'</div>';
+  const paper=document.createElement('div');paper.innerHTML='<div class="quote-page pv-document'+(view==='proposal'?' pv-proposal':'')+'" data-fit-one-page="false">'+html+foot+'</div>';
   paper.querySelectorAll('details').forEach(detail=>{const section=document.createElement('section');section.className=detail.className+' pv-expanded';const summary=detail.querySelector(':scope > summary');if(summary){const title=document.createElement('h3');title.textContent=summary.textContent;summary.replaceWith(title);}section.append(...detail.childNodes);detail.replaceWith(section);});
   return paper.innerHTML;
  }

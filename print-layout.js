@@ -85,6 +85,38 @@
     }
     return result;
   }
+  // 고객제안서(2026-12-19 사장님 지시): '기기값과 받으실 지원금'+보험·부가서비스 유지 조건, '처음 쓰는 요금제와 유지 후 요금제'를
+  // 각각 한 묶음으로 두어 한 장에 들어가면 페이지 사이에서 나뉘지 않게 한다. 묶음이 한 장보다 크면 기존 방식대로 나눈다.
+  function proposalGroups(result, page) {
+    const doc = page.ownerDocument;
+    const headText = el => (el.matches?.('h3') ? el : el.querySelector?.(':scope > h3'))?.textContent?.trim() || '';
+    const isAddon = el => !!el.matches?.('.pv-addon-section') || !!el.querySelector?.('.pv-addon-card, .pv-addon-empty') || /보험·부가서비스$/.test(headText(el));
+    const wrap = (from, to, name) => {
+      const group = doc.createElement('div');
+      group.className = 'print-keep ' + name;
+      group.append(...result.slice(from, to + 1));
+      result.splice(from, to - from + 1, group);
+    };
+    const dev = result.findIndex(el => headText(el) === '기기값과 받으실 지원금');
+    if (dev >= 0) {
+      let end = dev;
+      for (let j = dev + 1; j < result.length; j++) {
+        const el = result[j];
+        if (isAddon(el) || el.querySelector?.('.pv-family-device, .pv-device-total') || el.matches?.('.pv-family-device')) end = j; else break;
+      }
+      if (end > dev) wrap(dev, end, 'print-keep-device');
+    }
+    const plan = result.findIndex(el => headText(el) === '처음 쓰는 요금제와 유지 후 요금제');
+    if (plan >= 0) {
+      let end = plan;
+      for (let j = plan + 1; j < result.length; j++) {
+        const el = result[j];
+        if (!isAddon(el) && (el.querySelector?.('.pv-plan') || el.matches?.('.pv-plan'))) end = j; else break;
+      }
+      if (end > plan) wrap(plan, end, 'print-keep-plan');
+    }
+    return result;
+  }
   async function prepare(mode) {
     const source = document.getElementById(mode === 'comparison' ? 'switch-paper' : mode === 'proposal' ? 'proposal-paper' : 'paper');
     if (!source?.querySelector('.quote-page')) throw new Error('인쇄할 안내서가 없습니다.');
@@ -165,6 +197,21 @@
       inner.append(block);
       if (fits()) return;
       block.remove();
+      if (block.matches?.('.print-keep')) {
+        if (inner.children.length) {
+          // 묶음이 빈 장 하나에도 들어가지 않으면 지금 장에서 이어서 기존 방식으로 나눈다(제목만 남는 빈 장 방지).
+          inner.append(block);
+          const fitsEmpty = block.getBoundingClientRect().height <= maxHeight - 2;
+          block.remove();
+          if (fitsEmpty) {
+            newSheet(classes);
+            inner.append(block);
+            return;
+          }
+        }
+        for (const kid of Array.from(block.children)) place(kid, classes, depth + 1);
+        return;
+      }
       const body = depth < 8 ? oneTable(block) : null;
       const kids = depth < 8 && block.children ? Array.from(block.children) : [];
       const canBurst = kids.length > 1 && kids.some(el => el.matches?.('.pv-family-device, .pv-plan, .pv-section, .pv-addon-section, .pv-addon-card, .print-piece, section'));
@@ -223,7 +270,8 @@
     for (const logical of source.querySelectorAll(':scope > .quote-page')) {
       const classes = logical.className;
       newSheet(classes);
-      const blocks = mode === 'proposal' && logical.dataset.fitOnePage === 'true' ? [logical.cloneNode(true)] : units(logical);
+      let blocks = mode === 'proposal' && logical.dataset.fitOnePage === 'true' ? [logical.cloneNode(true)] : units(logical);
+      if (logical.matches('.pv-proposal')) blocks = proposalGroups(blocks, logical);
       for (const original of blocks) {
         const block = doc.importNode(original, true);
         if (block.matches?.('.purchase-required')) {

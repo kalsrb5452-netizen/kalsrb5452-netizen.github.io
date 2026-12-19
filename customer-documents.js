@@ -55,9 +55,8 @@
   }else{
    html=head(view==='proposal'?'이 조건으로 바꾸실 수 있어요':'매달 내는 요금과 챙길 날짜',intro);
    html+=block('기기값과 받으실 지원금',deviceRows(c,data.mobileOnly));
-    if(view==='proposal')html+=addonGuide(c);
     html+=(view==='customer'&&(!data.mobileOnly||quotePayout(c.result,c.members).mobile>0)?block('송금받으실 계좌',c.members.map((m,i)=>'<p><b>가족 '+(i+1)+'</b> · 은행 '+esc(m.payoutBank||'________________')+' · 예금주 '+esc(m.payoutHolder||'________________')+' · 계좌번호 '+esc(m.payoutAccount||'________________________')+'</p>').join('')):'');
-   if(view==='proposal')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c));
+   if(view==='proposal')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c);
    html+=paymentStages(c,data);
    if(view==='proposal'){
     const diffs=valid.filter(x=>x.index!==c.index).map(x=>{const diff=x.cost(horizon)-c.cost(horizon);return '<span>'+carriers[x.index]+'보다 <b>'+amount(Math.abs(diff))+(diff>=0?' 절약':' 더 부담')+'</b></span>';}).join('<span class="pv-saving-sep" aria-hidden="true"> · </span>');

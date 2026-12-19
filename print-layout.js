@@ -97,13 +97,13 @@
       group.append(...result.slice(from, to + 1));
       result.splice(from, to - from + 1, group);
     };
+    // 2026-12-19 19:52 순서: 기기값과 받으실 지원금 → 처음 쓰는 요금제와 유지 후 요금제 → 보험·부가서비스.
+    // 기기값 묶음은 기기값 부분만, 요금제 묶음은 요금제 부분만 한 쪽에서 나뉘지 않게 한다.
+    const isDevicePart = el => !!el.querySelector?.('.pv-family-device, .pv-device-total') || !!el.matches?.('.pv-family-device');
     const dev = result.findIndex(el => headText(el) === '기기값과 받으실 지원금');
     if (dev >= 0) {
       let end = dev;
-      for (let j = dev + 1; j < result.length; j++) {
-        const el = result[j];
-        if (isAddon(el) || el.querySelector?.('.pv-family-device, .pv-device-total') || el.matches?.('.pv-family-device')) end = j; else break;
-      }
+      for (let j = dev + 1; j < result.length && isDevicePart(result[j]) && !headText(result[j]); j++) end = j;
       if (end > dev) wrap(dev, end, 'print-keep-device');
     }
     const plan = result.findIndex(el => headText(el) === '처음 쓰는 요금제와 유지 후 요금제');

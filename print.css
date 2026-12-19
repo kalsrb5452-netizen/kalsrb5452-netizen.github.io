@@ -714,3 +714,17 @@
   }
 }
 
+
+/* 고객제안서 요금제 유지기간(예: 187일 유지) 글자 확대·진하게 (2026-12-19 19:52 사장님 지시) */
+.pv-proposal .pv-plan small {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #175749;
+}
+@media print {
+  .pv-proposal .pv-plan small {
+    font-size: 12pt !important;
+    font-weight: 700 !important;
+    color: #111 !important;
+  }
+}

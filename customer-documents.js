@@ -56,12 +56,13 @@
    html=head(view==='proposal'?'이 조건으로 바꾸실 수 있어요':'매달 내는 요금과 챙길 날짜',intro);
    html+=block('기기값과 받으실 지원금',deviceRows(c,data.mobileOnly));
     html+=(view==='customer'&&(!data.mobileOnly||quotePayout(c.result,c.members).mobile>0)?block('송금받으실 계좌',c.members.map((m,i)=>'<p><b>가족 '+(i+1)+'</b> · 은행 '+esc(m.payoutBank||'________________')+' · 예금주 '+esc(m.payoutHolder||'________________')+' · 계좌번호 '+esc(m.payoutAccount||'________________________')+'</p>').join('')):'');
-   if(view==='proposal')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c);
+   // 2026-12-21 13:38 사장님 지시: 고객안내서도 제안서처럼 처음 쓰는 요금제와 유지 후 요금제 → 보험·부가서비스 → 기간별 실제 월 납부액 순서.
+   if(view==='proposal'||view==='customer')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c);
    html+=paymentStages(c,data);
    if(view==='proposal'){
     const diffs=valid.filter(x=>x.index!==c.index).map(x=>{const diff=x.cost(horizon)-c.cost(horizon);return '<span>'+carriers[x.index]+'보다 <b>'+amount(Math.abs(diff))+(diff>=0?' 절약':' 더 부담')+'</b></span>';}).join('<span class="pv-saving-sep" aria-hidden="true"> · </span>');
     html+='<div class="pv-saving"><strong>'+horizon+'개월 동안 비교하면</strong>'+diffs+'</div><p class="pv-note">요금제 변경일과 부가서비스 해지일은 매장에서 직접 연락드려 안내해 드립니다.</p>';
-   }else html+=addonGuide(c)+block('이 날짜를 꼭 챙겨 주세요',schedules(c))+'<details class="pv-details"><summary>가입 상품과 할인 내역 자세히 보기</summary>'+planRows(c)+componentGuide(data,c.index,afterMonth(c))+'</details>';
+   }else html+=block('이 날짜를 꼭 챙겨 주세요',schedules(c))+'<details class="pv-details"><summary>가입 상품과 할인 내역 자세히 보기</summary>'+componentGuide(data,c.index,afterMonth(c))+'</details>';
   }
   if(view==='customer'){
    

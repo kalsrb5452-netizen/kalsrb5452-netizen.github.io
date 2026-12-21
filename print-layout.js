@@ -284,7 +284,18 @@
       const classes = logical.className;
       newSheet(classes);
       let blocks = mode === 'proposal' && logical.dataset.fitOnePage === 'true' ? [logical.cloneNode(true)] : units(logical);
-      if (logical.matches('.pv-proposal')) blocks = proposalGroups(blocks, logical);
+      // 2026-12-21 13:38 사장님 지시: 고객안내서도 제안서와 같은 순서(요금제 → 보험·부가서비스 → 기간별 실제 월 납부액)로 바뀌어, 같은 묶음 규칙을 적용한다.
+      if (logical.matches('.pv-proposal') || (mode === 'customer' && logical.matches('.pv-document'))) blocks = proposalGroups(blocks, logical);
+      // 고객안내서 '가입 상품과 할인 내역 자세히 보기' 제목·설명은 바로 뒤 첫 요금 내역 표와 떨어지지 않게 묶는다(제목만 앞 장 끝에 남는 것 방지).
+      if (mode === 'customer') {
+        const at = blocks.findIndex(el => ((el.matches?.('h3') ? el : el.querySelector?.(':scope > h3'))?.textContent?.trim() || '') === '가입 상품과 할인 내역 자세히 보기');
+        if (at >= 0 && blocks[at + 1]?.matches?.('.component-period')) {
+          const group = logical.ownerDocument.createElement('div');
+          group.className = 'print-keep print-keep-detail';
+          group.append(...blocks.slice(at, at + 2));
+          blocks.splice(at, 2, group);
+        }
+      }
       for (const original of blocks) {
         const block = doc.importNode(original, true);
         // 고객안내서 제휴카드 안내는 카드마다 새 쪽에서 시작한다.

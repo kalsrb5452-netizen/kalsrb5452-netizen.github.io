@@ -74,11 +74,51 @@
    if(!data.mobileOnly)html+=customerInstallation(c.index,state.conditions.tv);
    html+=customerPurchaseNotice(c.result,data.mobileOnly)+openChatCard()+reviewQrCard(c.index,c.result)+scheduleQrCard(c.index,c.result);
   }
-  const paper=document.createElement('div');paper.innerHTML='<div class="quote-page pv-document'+(view==='proposal'?' pv-proposal':'')+'" data-fit-one-page="false">'+html+foot+'</div>';
+  const paper=document.createElement('div');paper.innerHTML='<div class="quote-page pv-document'+(view==='proposal'?' pv-proposal':'')+'" data-fit-one-page="false">'+html+foot+(view==='customer'?partnerCardGuidePages(c):'')+'</div>';
   paper.querySelectorAll('details').forEach(detail=>{const section=document.createElement('section');section.className=detail.className+' pv-expanded';const summary=detail.querySelector(':scope > summary');if(summary){const title=document.createElement('h3');title.textContent=summary.textContent;summary.replaceWith(title);}section.append(...detail.childNodes);detail.replaceWith(section);});
   return paper.innerHTML;
  }
 
+
+ // 2026-12-21 사장님 확정(08:42): 고객안내서 맨 끝 별도 쪽에 선택한 제휴카드 안내 표만 추가(고객제안서·3사비교서 제외).
+ // 여러 회선이 같은 카드를 고르면 한 번만, 서로 다른 카드는 고른 순서대로 카드마다 한 쪽씩.
+ function selectedPartnerCards(c){const ids=[];c.members.forEach(m=>{carriers.forEach((car,j)=>{if(j!==c.index&&m.carrier!==car)return;const d=deviceQuote(m,j),id=d?.card?.card?.id;if(id&&!ids.includes(id))ids.push(id);});});return ids;}
+ const pcgWon=n=>Number(n).toLocaleString('ko-KR')+'원';
+ const pcgMan=n=>n>=10000?(n%10000?Math.floor(n/10000)+'만 '+(n%10000/1000)+'천원':(n/10000)+'만원'):pcgWon(n);
+ const pcgTier=n=>'전월실적 '+pcgMan(n)+' 이상';
+ function pcgRows(x){
+  const rows=[];
+  const put=(label,html)=>{if(html)rows.push('<tr><th scope="row">'+label+'</th><td>'+html+'</td></tr>');};
+  const lines=a=>(a||[]).filter(Boolean).map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('');
+  put('할인 방식·기간',esc([x.kind,x.base.cond?'['+x.base.cond+']':'',x.base.note||''].filter(Boolean).join(' · ')));
+  put('기본 할인',x.base.tiers.map(t=>'<span class="pcg-line">'+pcgTier(t[0])+' '+pcgWon(t[1])+'</span>').join(''));
+  const promoBlock=p=>'<b class="pcg-sub">'+esc(p.title)+'</b>'+String(p.text||'').split(' / ').map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('')+p.tiers.map(t=>'<span class="pcg-line">'+pcgTier(t[0])+' '+pcgWon(t[1])+(t[2]?' ('+esc(t[2])+')':'')+'</span>').join('');
+  if(x.promo)put('프로모션',promoBlock(x.promo));
+  if(x.promo2)put('프로모션2',promoBlock(x.promo2));
+  put('유의사항',lines(x.promoNotes));
+  put('추가 혜택',lines(x.extra));
+  put('발급 방법',esc(x.issue||''));
+  put('자동이체',esc(x.autopay||''));
+  const fee=[x.feeDomestic?'국내 '+x.feeDomestic:'',x.feeOverseas?'해외 '+x.feeOverseas:''].filter(Boolean).join(' · ');
+  put('연회비',esc(fee.startsWith('국내 ※')?fee.slice(3):fee));
+  put('할부이자',esc(x.interest||''));
+  put('전월실적 포함 항목',esc(x.incl||''));
+  put('전월실적 미포함 항목',esc(x.excl||''));
+  return '<table class="pcg-info"><tbody>'+rows.join('')+'</tbody></table>';
+ }
+ function partnerCardGuidePages(c){
+  const det=window.PARTNER_CARD_DETAILS||{};
+  return selectedPartnerCards(c).map(id=>{
+   const x=det[id];if(!x)return '';
+   const main=x.promo?x.promo.tiers.map(t=>[t[0],t[1],t[2]||'']):x.base.tiers.map(t=>[t[0],t[1],'']);
+   const promoLabel=x.promo?'프로모션 포함':'기본 할인 (프로모션 없음)';
+   const sub=[x.base.cond?'['+x.base.cond+']':'',x.kind].filter(Boolean).join(' · ')+' · 2026년 12월 기준';
+   return '<section class="pv-section partner-card-guide" data-partner-card="'+esc(id)+'"><div class="pcg-head"><div class="pcg-title"><span class="pcg-badge">'+esc(x.carrier)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(sub)+'</p></div>'+(x.qrImage?'<div class="pcg-qr"><img src="'+esc(x.qrImage)+'" alt="'+esc(x.name)+' 발급·이벤트 QR"><span>발급·이벤트 QR</span></div>':'')+'</div>'
+    +'<h4 class="pcg-h">전월실적별 월 할인액</h4><table class="pcg-tiers"><thead><tr><th>전월실적 구간</th><th>월 할인액</th><th>24개월 총 할인액</th><th>프로모션</th></tr></thead><tbody>'+main.map(t=>'<tr><td>'+pcgTier(t[0])+'</td><td><strong>'+pcgWon(t[1])+'</strong>'+(t[2]?'<small>'+esc(t[2])+'</small>':'')+'</td><td>'+pcgWon(t[1]*24)+'</td><td>'+promoLabel+'</td></tr>').join('')+'</tbody></table>'
+    +'<h4 class="pcg-h">카드 기본 정보</h4>'+pcgRows(x)
+    +'<p class="pv-note pcg-source">제휴카드 안내서 2026년 12월 기준. 혜택 내용은 카드사 사정에 따라 바뀔 수 있으니 자세한 내용은 카드사 안내를 확인해 주세요.</p></section>';
+  }).join('');
+ }
  proposalGuide=(data,index)=>documentHtml('proposal',data,String(index));
  switchComparisonGuide=data=>documentHtml('comparison',data);
  customerQuote=result=>documentHtml('customer',switchComparisonData(),String(result.index));

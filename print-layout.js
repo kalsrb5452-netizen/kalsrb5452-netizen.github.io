@@ -20,6 +20,8 @@
         return group;
       });
     }
+    // 고객안내서 제휴카드 안내(2026-12-21): 카드 한 장은 나누지 않고 통째로 둔다.
+    if (node.matches?.('.partner-card-guide')) return [node.cloneNode(true)];
     if (node.matches?.('.pv-expanded, .pv-details')) {
       const pieces = [];
       let title = null;
@@ -285,6 +287,14 @@
       if (logical.matches('.pv-proposal')) blocks = proposalGroups(blocks, logical);
       for (const original of blocks) {
         const block = doc.importNode(original, true);
+        // 고객안내서 제휴카드 안내는 카드마다 새 쪽에서 시작한다.
+        if (block.matches?.('.partner-card-guide')) {
+          if (inner.children.length) newSheet(classes);
+          inner.append(block);
+          current.dataset.kind = 'partner-card-guide';
+          if (!fits()) fitSingle();
+          continue;
+        }
         if (block.matches?.('.purchase-required')) {
           if (inner.children.length) newSheet(classes);
           const banner = source.querySelector('.quote-store-banner');

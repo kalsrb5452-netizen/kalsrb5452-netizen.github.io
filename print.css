@@ -751,3 +751,37 @@
     line-height: 1.35 !important;
   }
 }
+
+/* 2026-12-21 사장님 확정: 고객안내서 맨 끝 선택 제휴카드 안내(안내서 스타일 표) */
+.partner-card-guide { margin-top: 0 !important; }
+.partner-card-guide .pcg-head { display: flex; align-items: center; justify-content: space-between; gap: 10pt; padding: 2pt 0 7pt; border-bottom: 3pt solid #123d32; break-inside: avoid; }
+.partner-card-guide .pcg-badge { display: inline-block; padding: 1.5pt 7pt; border: 1.2pt solid #123d32; border-radius: 9pt; font-size: 10pt; font-weight: 800; color: #123d32; }
+.partner-card-guide .pcg-title h3 { margin: 4pt 0 1pt; padding: 0; border: 0; font-size: 17pt; font-weight: 800; line-height: 1.25; color: #111 !important; }
+.partner-card-guide .pcg-title p { margin: 0; font-size: 10pt; color: #333; }
+.partner-card-guide .pcg-qr { flex: 0 0 auto; text-align: center; }
+.partner-card-guide .pcg-qr img { display: block; height: 62pt; width: auto; max-width: 150pt; object-fit: contain; image-rendering: pixelated; }
+.partner-card-guide .pcg-qr span { display: block; margin-top: 1pt; font-size: 8pt; color: #333; }
+.partner-card-guide .pcg-h { margin: 9pt 0 3pt; padding: 0 0 2pt; border-bottom: 0.75pt solid #111; font-size: 12pt; font-weight: 800; color: #111; break-after: avoid; }
+.partner-card-guide table th, .partner-card-guide table td { text-align: left !important; vertical-align: top; }
+.partner-card-guide .pcg-tiers th { font-size: 10pt; padding: 4pt 5pt; }
+.partner-card-guide .pcg-tiers td { font-size: 11pt; padding: 5pt; }
+.partner-card-guide .pcg-tiers td strong { font-size: 13pt; font-weight: 800; }
+.partner-card-guide .pcg-tiers td small { display: block; font-size: 8.5pt; color: #444; }
+.partner-card-guide .pcg-tiers td:nth-child(2), .partner-card-guide .pcg-tiers td:nth-child(3),
+.partner-card-guide .pcg-tiers th:nth-child(2), .partner-card-guide .pcg-tiers th:nth-child(3) { text-align: right !important; white-space: nowrap; }
+.partner-card-guide .pcg-tiers th:nth-child(3), .partner-card-guide .pcg-tiers td:nth-child(3) { padding-right: 14pt; }
+.partner-card-guide .pcg-tiers th:nth-child(4), .partner-card-guide .pcg-tiers td:nth-child(4) { padding-left: 6pt; white-space: nowrap; }
+.partner-card-guide .pcg-info th { width: 24%; font-size: 10pt; padding: 4.5pt 5pt; border-bottom: 0.35pt solid #cfcfcf; background: #f4f6f5 !important; white-space: nowrap; }
+.partner-card-guide .pcg-info td { font-size: 9.5pt; line-height: 1.45; padding: 4.5pt 6pt; }
+.partner-card-guide .pcg-line { display: block; }
+.partner-card-guide .pcg-sub { display: block; font-weight: 800; }
+.partner-card-guide .pcg-source { margin-top: 6pt; font-size: 8.5pt; }
+.partner-card-guide { display: block !important; max-width: 100%; }
+.partner-card-guide table { table-layout: auto; }
+.partner-card-guide .pcg-info td, .partner-card-guide .pcg-info th, .partner-card-guide .pcg-line, .partner-card-guide .pcg-sub { white-space: normal !important; word-break: keep-all; overflow-wrap: anywhere; }
+.partner-card-guide .pcg-info th { width: 26%; }
+@media screen and (max-width: 600px) {
+  .partner-card-guide .pcg-head { flex-wrap: wrap; }
+  .partner-card-guide .pcg-tiers th, .partner-card-guide .pcg-tiers td { white-space: normal !important; padding: 4pt 3pt; font-size: 9.5pt; }
+  .partner-card-guide .pcg-info th { white-space: normal !important; width: 30%; }
+}

@@ -7,14 +7,25 @@
  function monthlyBreakdown(c,month,mobileOnly){const rows=c.members.map((m,i)=>'<div><span>가족 '+(i+1)+' 휴대폰</span><b>'+amount(comparisonMemberAmounts(c,i,month).total)+'</b></div>');const p=casePhase(c,month);if(!mobileOnly)rows.push('<div><span>인터넷·TV</span><b>'+amount(p.net+p.tv)+'</b></div>');return '<div class="pv-charge-lines">'+rows.join('')+'</div>';}
  function monthlyCards(c,data){const later=afterMonth(c);return '<div class="pv-monthly"><div><span>처음 납부할 월요금</span><strong>'+amount(c.monthly[0].total)+'</strong><small>1개월차 · 가족 전체</small>'+monthlyBreakdown(c,1,data.mobileOnly)+'</div><div class="pv-highlight"><span>유지기간 후 월요금</span><strong>'+amount(c.monthly[later-1].total)+'</strong><small>'+later+'개월차 기준 · 가족 전체</small>'+monthlyBreakdown(c,later,data.mobileOnly)+'</div></div><p class="pv-note">휴대폰 통신요금·할부금·보험·부가서비스'+(data.mobileOnly?'':'·인터넷·TV')+' 포함. 중간 달 금액은 유지기간에 따라 달라질 수 있습니다.</p>';}
  function planRows(c){return c.members.map((m,i)=>{const rule=simHoldingRule(c.index,m),first=c.result.initial.chosen[i],after=c.result.after.chosen[i];const items=extras.filter(e=>e[0]===carriers[c.index]&&(m.options[c.index].insurance===e[1]||m.options[c.index].extras.includes(e[1])));return '<div class="pv-plan"><b>가족 '+(i+1)+'</b><div><strong>'+esc(short(first))+'</strong><span>'+esc(dataAllowance(first))+' · 기본료 '+amount(first[2])+'</span><small>'+(rule?rule.days+'일 유지':'선택한 조건으로 이용')+'</small></div><div><strong>유지 후 '+esc(short(after))+'</strong><span>휴대폰 통신요금 '+amount(c.result.after.fees[i]-c.result.after.discounts[i]-c.result.after.selectionDiscounts[i]-c.result.after.welfareDiscounts[i])+'/월</span></div>'+'</div>';}).join('');}
- function addonGuide(c){
+ // 2026-12-21 15:09 사장님 지시: 고객제안서의 보험·부가서비스 각 항목 밑에 괄호로 '총 유지비용'과 '미가입 시 기기 추가금'을 함께 표기.
+ // 총 유지비용 = calc.js extraHoldingTotal(월 납부액에 합산되는 월별 반올림 요금의 합, 일할 계산 포함). 미가입 시 금액 = devices.js deviceAddonSurcharge 규칙에서 이 항목만 뺐을 때 늘어나는 기기 추가금.
+ function proposalAddonCost(m,index,e,start){
+  const total=extraHoldingTotal(e,start);
+  const off=structuredClone(m),o=off.options[index];
+  if(e[1].includes('보험')&&o.insurance===e[1])o.insurance='';
+  o.extras=(o.extras||[]).filter(n=>n!==e[1]);
+  const miss=deviceAddonSurcharge(off,index).total-deviceAddonSurcharge(m,index).total;
+  const missOk=Number.isFinite(miss)&&miss>0;
+  return '<p class="pv-addon-costline">(총 유지비용 '+amount(total)+(missOk?' · 미가입 시 기기 추가금 +'+amount(miss):'')+')</p>';
+ }
+ function addonGuide(c,view){
   const start=consultationDate(state.conditions);let familyTotal=0,familyMonthly=0;
   const members=c.members.map((m,i)=>{
    const opt=m.options[c.index],items=extras.filter(e=>e[0]===carriers[c.index]&&(opt.insurance===e[1]||(opt.extras||[]).includes(e[1])));
    const subtotal=sum(items.map(e=>extraHoldingTotal(e,start))),monthly=sum(items.map(e=>e[2]));familyTotal+=subtotal;familyMonthly+=monthly;
    const cards=items.map(e=>{
     const release=new Date(extraReleaseDate(e,start)).toISOString().slice(0,10);
-    return '<div class="pv-addon-card"><div class="pv-addon-title"><strong>'+esc(e[1])+'</strong><b>월 '+amount(e[2])+'</b></div><p class="pv-addon-benefit">'+esc(addonBenefit(e[1]))+'</p><div class="pv-addon-terms"><span>유지기간 <b>'+esc(extraHoldingLabel(e))+'</b></span><span>해지 가능일 <b>'+release+'</b></span></div></div>';
+    return '<div class="pv-addon-card"><div class="pv-addon-title"><strong>'+esc(e[1])+'</strong><b>월 '+amount(e[2])+'</b></div><p class="pv-addon-benefit">'+esc(addonBenefit(e[1]))+'</p><div class="pv-addon-terms"><span>유지기간 <b>'+esc(extraHoldingLabel(e))+'</b></span><span>해지 가능일 <b>'+release+'</b></span></div>'+(view==='proposal'?proposalAddonCost(m,c.index,e,start):'')+'</div>';
    }).join('');
    return '<section class="pv-section pv-addon-section" data-addon-carrier="'+c.index+'" data-addon-member="'+i+'"><h3>'+carriers[c.index]+' · 가족 '+(i+1)+' 보험·부가서비스</h3>'+(cards||'<p class="pv-addon-empty">가입하는 보험·부가서비스가 없습니다.</p>')+(items.length?'<p class="pv-note">아래 상품 비용은 기간별 월 납부액에 포함됩니다. 해지 가능일에 해지하는 조건이며 자동 해지되지 않습니다. 변경·해지 당일에 매장으로 연락 주세요. 정지기간은 유지일수에서 제외됩니다.</p>':'')+'</section>';
   }).join('');
@@ -51,13 +62,13 @@
    html=head('우리 가족, 어디가 유리할까요?',(data.mobileOnly?'24개월':'36개월')+' 동안 쓰는 비용을 같은 기준으로 비교했습니다.');
    html+='<div class="pv-best"><span>'+(valid.length===3?'비교 결과':'입력한 통신사 중')+'</span><strong>'+carriers[best.index]+'가 가장 저렴합니다</strong><small>동일 총비용이면 첫 번째 통신사를 표시합니다.</small></div><div class="pv-carrier-grid">'+valid.map(x=>'<section class="'+(x.index===best.index?'pv-recommended':'')+'"><b>'+carriers[x.index]+'</b><span>'+horizon+'개월 총비용</span><strong>'+amount(x.cost(horizon))+'</strong><small>'+ (x.index===best.index?'가장 저렴':amount(x.cost(horizon)-best.cost(horizon))+' 더 부담')+'</small><dl><dt>처음 월요금</dt><dd>'+amount(x.monthly[0].total)+'</dd><dt>유지 후 월요금</dt><dd>'+amount(x.monthly[afterMonth(x)-1].total)+'</dd></dl></section>').join('')+'</div><p class="pv-note">총비용 = 기간 내 월요금 + 완납 기기값 − 지원금·사은품. 30·36개월 할부를 24개월 비교하면 남은 회차는 제외됩니다.</p>';
    html+=block('가족별 요금과 인터넷·TV',table(['항목',...valid.map(x=>carriers[x.index])],[...state.members.map((m,i)=>['가족 '+(i+1)+' · 유지 후',...valid.map(x=>amount(comparisonMemberAmounts(x,i,afterMonth(x)).total))]),...(data.mobileOnly?[]:[['인터넷·TV · 유지 후',...valid.map(x=>{const p=casePhase(x,afterMonth(x));return amount(p.net+p.tv);})]])]));
-   html+='<details class="pv-details"><summary>기기값·지원금·가입 조건도 확인하기</summary>'+valid.map(x=>block(carriers[x.index],deviceRows(x,data.mobileOnly)+planRows(x))).join('')+'</details>'+valid.map(x=>paymentStages(x,data)+addonGuide(x)).join('');
+   html+='<details class="pv-details"><summary>기기값·지원금·가입 조건도 확인하기</summary>'+valid.map(x=>block(carriers[x.index],deviceRows(x,data.mobileOnly)+planRows(x))).join('')+'</details>'+valid.map(x=>paymentStages(x,data)+addonGuide(x,view)).join('');
   }else{
    html=head(view==='proposal'?'이 조건으로 바꾸실 수 있어요':'매달 내는 요금과 챙길 날짜',intro);
    html+=block('기기값과 받으실 지원금',deviceRows(c,data.mobileOnly));
     html+=(view==='customer'&&(!data.mobileOnly||quotePayout(c.result,c.members).mobile>0)?block('송금받으실 계좌',c.members.map((m,i)=>'<p><b>가족 '+(i+1)+'</b> · 은행 '+esc(m.payoutBank||'________________')+' · 예금주 '+esc(m.payoutHolder||'________________')+' · 계좌번호 '+esc(m.payoutAccount||'________________________')+'</p>').join('')):'');
    // 2026-12-21 13:38 사장님 지시: 고객안내서도 제안서처럼 처음 쓰는 요금제와 유지 후 요금제 → 보험·부가서비스 → 기간별 실제 월 납부액 순서.
-   if(view==='proposal'||view==='customer')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c);
+   if(view==='proposal'||view==='customer')html+=block('처음 쓰는 요금제와 유지 후 요금제',planRows(c))+addonGuide(c,view);
    html+=paymentStages(c,data);
    if(view==='proposal'){
     const diffs=valid.filter(x=>x.index!==c.index).map(x=>{const diff=x.cost(horizon)-c.cost(horizon);return '<span>'+carriers[x.index]+'보다 <b>'+amount(Math.abs(diff))+(diff>=0?' 절약':' 더 부담')+'</b></span>';}).join('<span class="pv-saving-sep" aria-hidden="true"> · </span>');

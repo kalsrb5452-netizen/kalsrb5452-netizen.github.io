@@ -785,3 +785,13 @@
   .partner-card-guide .pcg-tiers th, .partner-card-guide .pcg-tiers td { white-space: normal !important; padding: 4pt 3pt; font-size: 9.5pt; }
   .partner-card-guide .pcg-info th { white-space: normal !important; width: 30%; }
 }
+
+  /* 2026-12-21 15:09 사장님 지시: 고객제안서 보험·부가서비스 항목 밑 괄호(총 유지비용 · 미가입 시 기기 추가금) */
+  .pv-addon-costline {
+    margin: 4pt 0 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #111 !important;
+    break-inside: avoid;
+  }

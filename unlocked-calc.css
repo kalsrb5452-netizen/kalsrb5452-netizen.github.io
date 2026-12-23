@@ -1,0 +1,297 @@
+/* 자급제 총 비용 비교 계산기 (2026-12-23 사장님 지시) - 기존 화면·인쇄물과 분리된 독립 스타일 */
+#unlocked-calc-open { font-weight: 700; }
+#unlocked-calc-dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid #d3e2da;
+  border-radius: 18px;
+  background: #fff;
+  color: #10281f;
+  box-shadow: 0 18px 50px rgba(16, 40, 32, .25);
+  box-sizing: border-box;
+}
+#unlocked-calc-dialog::backdrop { background: rgba(16, 40, 32, .45); }
+#unlocked-calc-dialog * { box-sizing: border-box; }
+
+.uc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 20px 10px;
+  border-bottom: 1px solid #eef3f0;
+}
+.uc-head h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; color: #0e3d32; }
+.uc-head p { margin: 3px 0 0; font-size: 12.5px; color: #5d756b; }
+.uc-close {
+  border: 1px solid #d3e2da;
+  background: #fff;
+  color: #145445;
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  flex: none;
+}
+.uc-body { padding: 14px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.uc-top-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+}
+.uc-top-controls.single-col { grid-template-columns: 1fr; }
+
+.uc-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.uc-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #145445;
+}
+.uc-select {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border: 1.5px solid #b8d3c6;
+  border-radius: 10px;
+  color: #10281f;
+  background: #fff;
+}
+.uc-select:focus { outline: none; border-color: #0e3d32; box-shadow: 0 0 0 3px rgba(14,61,50,.12); }
+
+.uc-carrier-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f1f6f3;
+  border-radius: 10px;
+  padding: 3px;
+}
+.uc-carrier-tab {
+  border: 0;
+  background: transparent;
+  color: #3b5a4e;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.uc-carrier-tab[aria-selected="true"] {
+  background: #0e3d32;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(16,40,32,.2);
+}
+
+.uc-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.uc-input-wrap { position: relative; }
+.uc-num-input {
+  width: 100%;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+  padding: 9px 36px 9px 12px;
+  border: 2px solid #9fc4b4;
+  border-radius: 11px;
+  color: #10281f;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.uc-num-input:focus { outline: none; border-color: #0e3d32; box-shadow: 0 0 0 3px rgba(14,61,50,.12); }
+#uc-monthly-input { border-color: #0e3d32; background: #fcfffd; }
+.uc-unit {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3b5a4e;
+  font-weight: 700;
+  font-size: 14px;
+  pointer-events: none;
+}
+.uc-meta {
+  font-size: 12px;
+  color: #557065;
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+.uc-reset-price {
+  border: 0;
+  background: transparent;
+  color: #0e3d32;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.uc-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.uc-quick button {
+  flex: 1 1 auto;
+  border: 1px solid #d3e2da;
+  background: #f7fbf9;
+  color: #145445;
+  border-radius: 999px;
+  padding: 6px 10px;
+  min-height: 34px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.uc-quick button:hover { background: #eaf5ef; }
+
+.uc-banner {
+  border-radius: 14px;
+  padding: 13px 16px;
+  background: #eef8f2;
+  border: 1.5px solid #9fd0b8;
+  color: #0d3a2f;
+}
+.uc-banner.unlocked-wins {
+  background: #eef5ff;
+  border-color: #a6c4f0;
+  color: #153a6b;
+}
+.uc-banner.tie {
+  background: #f5f7f6;
+  border-color: #cfd9d4;
+  color: #2c433a;
+}
+.uc-banner.warn {
+  background: #fff8ec;
+  border-color: #f0cf95;
+  color: #7a4b00;
+}
+.uc-banner-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+}
+.uc-banner-sub {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: .9;
+}
+
+.uc-compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.uc-card {
+  border: 1.5px solid #dde8e2;
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.uc-card.winner {
+  border-color: #0e3d32;
+  background: #f7fcf9;
+}
+.uc-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.uc-card-head strong { font-size: 15px; color: #0e3d32; }
+.uc-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e7f3ec;
+  color: #0e3d32;
+  white-space: nowrap;
+}
+.uc-card.winner .uc-badge.best {
+  background: #0e3d32;
+  color: #fff;
+}
+.uc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+.uc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: #365247;
+}
+.uc-row span:last-child {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #10281f;
+}
+.uc-row.total {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #cdded5;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0e3d32;
+}
+.uc-row.total span:last-child {
+  font-size: 18px;
+  color: #0e3d32;
+}
+.uc-row.avg {
+  font-size: 12.5px;
+  color: #557065;
+}
+.uc-card-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: #5b746a;
+  line-height: 1.4;
+}
+
+.uc-foot-note {
+  margin: 0;
+  font-size: 12px;
+  color: #60786e;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  .uc-top-controls, .uc-inputs-grid, .uc-compare-grid { grid-template-columns: 1fr; }
+  .uc-head { padding: 14px 16px 10px; }
+  .uc-body { padding: 12px 16px 16px; }
+}
+@media print {
+  #unlocked-calc-open, #unlocked-calc-dialog { display: none !important; }
+}

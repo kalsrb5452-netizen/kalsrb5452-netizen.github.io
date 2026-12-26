@@ -6,3 +6,26 @@
 .pv-addon-cost,.pv-addon-subtotal,.pv-addon-family-total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pv-addon-cost{margin-top:10px;padding-top:10px;border-top:1px solid #d0ddd5;font-size:14px}.pv-addon-cost strong{font-size:20px;color:#175749}.pv-addon-subtotal,.pv-addon-family-total{padding:14px;background:#e3f0e8;border-radius:6px;font-size:15px}.pv-addon-subtotal strong,.pv-addon-family-total strong{font-size:23px;color:#175749;margin-left:8px}@media print{.pv-addon-subtotal,.pv-addon-family-total,.pv-addon-cost{break-inside:avoid}.pv-addon-cost strong{font-size:14pt}}
 
 .pv-payment-stages{width:100%;table-layout:auto}.pv-payment-stages th{background:#e4efea;text-align:left}.pv-payment-stages th,.pv-payment-stages td{padding:13px 10px;white-space:normal;font-size:15px;border-bottom:1px solid #d5e0d9}.pv-payment-stages td:first-child{width:105px}.pv-payment-stages td:last-child{width:150px;text-align:right}.pv-payment-stages strong{font-size:22px;color:#175749;white-space:nowrap}.pv-payment-stages small{display:block;font-size:13px;color:#536d5e;margin-top:6px;line-height:1.6}@media(max-width:650px){.pv-payment-stages th,.pv-payment-stages td{font-size:13px;padding:10px 6px}.pv-payment-stages strong{font-size:17px}}@media print{.pv-payment-stages tr{break-inside:avoid}.pv-payment-stages th,.pv-payment-stages td{font-size:10pt}.pv-payment-stages strong{font-size:14pt}.pv-payment-stages small{font-size:9pt}}
+
+/* 2026-12-26 사장님 지시: 완납 고객제안서 할부 전환 시 월요금 별도 페이지 카드(화면 미리보기) */
+.proposal-installment-guide{margin-top:28px;padding:24px 20px;border:1.5px solid #c3d7cd;border-radius:10px;background:#fbfdfc;box-shadow:0 2px 10px rgba(18,61,50,.06)}
+.proposal-installment-guide .pig-head{padding-bottom:12px;border-bottom:2.5px solid #123d32;margin-bottom:14px}
+.proposal-installment-guide .pig-badge{display:inline-block;padding:2px 9px;border:1.2px solid #123d32;border-radius:99px;font-size:12px;font-weight:800;color:#123d32;background:#eef5f1}
+.proposal-installment-guide .pig-title h3{margin:8px 0 4px;padding:0;border:0;font-size:21px;font-weight:800;color:#111}
+.proposal-installment-guide .pig-title p{margin:0;font-size:13.5px;color:#3d5347;line-height:1.5}
+.proposal-installment-guide .pig-h{margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid #c9d8d0;font-size:15px;font-weight:800;color:#123d32}
+.proposal-installment-guide .pig-table{width:100%;border-collapse:collapse;table-layout:auto;background:#fff}
+.proposal-installment-guide .pig-table th,.proposal-installment-guide .pig-table td{padding:9px 8px;border-bottom:1px solid #dce6e0;font-size:13.5px;vertical-align:top;white-space:normal;text-align:left}
+.proposal-installment-guide .pig-table thead th{background:#e7f0eb;color:#123d32;font-weight:700;text-align:left}
+.proposal-installment-guide .pig-table tfoot th,.proposal-installment-guide .pig-table tfoot td{background:#f1f7f4;border-top:1.5px solid #b6cbc0;font-weight:700}
+.proposal-installment-guide .pig-table th.pig-num,.proposal-installment-guide .pig-table td.pig-num,.proposal-installment-guide .pig-devices thead th:nth-child(n+3),.proposal-installment-guide .pig-compare thead th:nth-child(n+2){text-align:right;white-space:nowrap}
+.proposal-installment-guide .pig-table td strong{display:block;font-size:15px;color:#175749;font-weight:800;white-space:nowrap}
+.proposal-installment-guide .pig-table td small{display:block;margin-top:2px;font-size:11.5px;color:#526b5e;font-weight:500;line-height:1.35}
+.proposal-installment-guide .pig-card{color:#175749!important;font-weight:700!important}
+.proposal-installment-guide .pig-muted{color:#6a7b72;font-weight:600}
+.proposal-installment-guide .pig-row-cash td{background:#f4f8f6}
+.proposal-installment-guide .pig-diff{color:#175749;font-size:14px;font-weight:800;white-space:nowrap}
+.proposal-installment-guide .pig-diff-base{display:inline-block;padding:2px 8px;border-radius:99px;background:#e1ece6;color:#123d32;font-size:12px;font-weight:700}
+.proposal-installment-guide .pig-note-list{margin:12px 0 0;padding-left:18px;font-size:12.5px;color:#475f53;line-height:1.6}
+.proposal-installment-guide .pig-note-list li{margin-bottom:4px}
+@media(max-width:720px){.proposal-installment-guide{padding:16px 12px}.proposal-installment-guide .pig-table{display:block;overflow-x:auto}}

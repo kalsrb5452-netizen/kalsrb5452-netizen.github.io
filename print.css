@@ -795,3 +795,173 @@
     color: #111 !important;
     break-inside: avoid;
   }
+
+/* 2026-12-26 사장님 지시: 완납 고객제안서 맨 끝 별도 쪽 할부 전환 월요금 비교 */
+@media print {
+  .proposal-installment-guide {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    display: block !important;
+    max-width: 100%;
+  }
+  .proposal-installment-guide .pig-head {
+    padding: 2pt 0 7pt !important;
+    border-bottom: 3pt solid #123d32 !important;
+    margin-bottom: 10pt !important;
+    break-inside: avoid;
+  }
+  .proposal-installment-guide .pig-badge {
+    display: inline-block;
+    padding: 1.5pt 7pt;
+    border: 1.2pt solid #123d32;
+    border-radius: 9pt;
+    font-size: 9.5pt;
+    font-weight: 800;
+    color: #123d32;
+    background: #fff !important;
+  }
+  .proposal-installment-guide .pig-title h3 {
+    margin: 4pt 0 2pt !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 16pt !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    color: #111 !important;
+  }
+  .proposal-installment-guide .pig-title p {
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+    color: #333 !important;
+  }
+  .proposal-installment-guide .pig-h {
+    margin: 11pt 0 4pt !important;
+    padding: 0 0 2pt !important;
+    border-bottom: 0.75pt solid #111 !important;
+    font-size: 11.5pt !important;
+    font-weight: 800 !important;
+    color: #111 !important;
+    break-after: avoid;
+  }
+  .proposal-installment-guide .pig-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: auto !important;
+    background: #fff !important;
+    margin: 0 0 4pt !important;
+  }
+  .proposal-installment-guide .pig-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .proposal-installment-guide .pig-table th,
+  .proposal-installment-guide .pig-table td {
+    padding: 4.5pt 4pt !important;
+    border-bottom: 0.4pt solid #cfcfcf !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+    vertical-align: top !important;
+    color: #111 !important;
+  }
+  .proposal-installment-guide .pig-table thead th {
+    background: #f2f5f4 !important;
+    border-bottom: 0.8pt solid #111 !important;
+    font-size: 9pt !important;
+    font-weight: 800 !important;
+    color: #111 !important;
+    text-align: left !important;
+  }
+  .proposal-installment-guide .pig-table tfoot th,
+  .proposal-installment-guide .pig-table tfoot td {
+    background: #f4f7f5 !important;
+    border-top: 0.8pt solid #111 !important;
+    border-bottom: 0.8pt solid #111 !important;
+    font-weight: 800 !important;
+    text-align: left !important;
+  }
+  .proposal-installment-guide .pig-table td.pig-num,
+  .proposal-installment-guide .pig-devices thead th:nth-child(n+3),
+  .proposal-installment-guide .pig-compare thead th:nth-child(n+2) {
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+  .proposal-installment-guide .pig-devices td.pig-who {
+    width: 11%;
+    white-space: nowrap !important;
+  }
+  .proposal-installment-guide .pig-devices td.pig-who,
+  .proposal-installment-guide .pig-devices td.pig-model,
+  .proposal-installment-guide .pig-compare td:first-child {
+    text-align: left !important;
+  }
+  .proposal-installment-guide .pig-devices td.pig-model {
+    width: 24%;
+    word-break: keep-all;
+  }
+  .proposal-installment-guide .pig-table td strong {
+    display: block;
+    font-size: 10.5pt !important;
+    font-weight: 800 !important;
+    color: #111 !important;
+    white-space: nowrap !important;
+  }
+  .proposal-installment-guide .pig-compare td strong {
+    font-size: 12pt !important;
+  }
+  .proposal-installment-guide .pig-table td small {
+    display: block;
+    margin-top: 1.5pt !important;
+    font-size: 8pt !important;
+    color: #444 !important;
+    line-height: 1.3 !important;
+  }
+  .proposal-installment-guide .pig-card {
+    color: #123d32 !important;
+    font-weight: 700 !important;
+  }
+  .proposal-installment-guide .pig-muted {
+    color: #555 !important;
+    font-weight: 600 !important;
+  }
+  .proposal-installment-guide .pig-row-cash td {
+    background: #f6f8f7 !important;
+  }
+  .proposal-installment-guide .pig-diff {
+    color: #111 !important;
+    font-size: 10.5pt !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+  }
+  .proposal-installment-guide .pig-diff-base {
+    display: inline-block;
+    padding: 1pt 6pt;
+    border: 0.6pt solid #123d32;
+    border-radius: 7pt;
+    background: #fff !important;
+    color: #123d32 !important;
+    font-size: 8.5pt !important;
+    font-weight: 700 !important;
+  }
+  .proposal-installment-guide .pv-note {
+    margin: 5pt 0 0 !important;
+    font-size: 8.5pt !important;
+    line-height: 1.4 !important;
+    color: #222 !important;
+  }
+  .proposal-installment-guide .pig-note-list {
+    margin: 8pt 0 0 !important;
+    padding-left: 13pt !important;
+    font-size: 8.5pt !important;
+    line-height: 1.45 !important;
+    color: #333 !important;
+    break-inside: avoid;
+  }
+  .proposal-installment-guide .pig-note-list li {
+    margin-bottom: 2.5pt !important;
+  }
+}

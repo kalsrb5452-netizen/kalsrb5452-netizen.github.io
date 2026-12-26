@@ -20,8 +20,8 @@
         return group;
       });
     }
-    // 고객안내서 제휴카드 안내(2026-12-21): 카드 한 장은 나누지 않고 통째로 둔다.
-    if (node.matches?.('.partner-card-guide')) return [node.cloneNode(true)];
+    // 고객안내서 제휴카드 안내(2026-12-21) 및 완납 고객제안서 할부 전환 안내(2026-12-26): 별도 페이지 통째로 둔다.
+    if (node.matches?.('.partner-card-guide, .proposal-installment-guide')) return [node.cloneNode(true)];
     if (node.matches?.('.pv-expanded, .pv-details')) {
       const pieces = [];
       let title = null;
@@ -72,11 +72,14 @@
     const result = [];
     for (const child of page.children) result.push(...burst(child));
     const tail = result.at(-1);
-    if (tail?.matches?.('.pv-footer') && result.length > 1) {
+    const tailIdx = tail?.matches?.('.pv-footer')
+      ? result.length - 1
+      : (tail?.matches?.('.proposal-installment-guide') && result.at(-2)?.matches?.('.pv-footer') ? result.length - 2 : -1);
+    if (tailIdx > 0) {
       const wrap = page.ownerDocument.createElement('div');
       wrap.className = 'print-tail';
-      wrap.append(result[result.length - 2], tail);
-      result.splice(result.length - 2, 2, wrap);
+      wrap.append(result[tailIdx - 1], result[tailIdx]);
+      result.splice(tailIdx - 1, 2, wrap);
     }
     // A store banner and page title stay together, with the first content block.
     if (result[0]?.matches('.quote-store-banner') && result[1]?.matches('.quote-heading')) {
@@ -306,6 +309,14 @@
           if (!fits()) fitSingle();
           continue;
         }
+        // 완납 고객제안서 할부 전환 월요금 비교는 맨 끝 별도 쪽에서 시작한다(2026-12-26 사장님 지시).
+        if (block.matches?.('.proposal-installment-guide')) {
+          if (inner.children.length) newSheet(classes);
+          inner.append(block);
+          current.dataset.kind = 'proposal-installment-guide';
+          if (!fits()) fitSingle();
+          continue;
+        }
         if (block.matches?.('.purchase-required')) {
           if (inner.children.length) newSheet(classes);
           const banner = source.querySelector('.quote-store-banner');
@@ -359,7 +370,8 @@
       for (let i = 1; i < sheets.length; i++) {
         const sheet = sheets[i];
         const prev = sheets[i - 1];
-        if (sheet.dataset.kind === 'required-notice' || prev.dataset.kind === 'required-notice') continue;
+        const lockedSheet = el => el.dataset.kind === 'required-notice' || el.dataset.kind === 'partner-card-guide' || el.dataset.kind === 'proposal-installment-guide';
+        if (lockedSheet(sheet) || lockedSheet(prev)) continue;
         const limit = sheetLimit(sheet);
         const box = innerOf(sheet);
         const prevBox = innerOf(prev);

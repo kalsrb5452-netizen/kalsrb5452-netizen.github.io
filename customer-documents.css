@@ -29,3 +29,6 @@
 .proposal-installment-guide .pig-note-list{margin:12px 0 0;padding-left:18px;font-size:12.5px;color:#475f53;line-height:1.6}
 .proposal-installment-guide .pig-note-list li{margin-bottom:4px}
 @media(max-width:720px){.proposal-installment-guide{padding:16px 12px}.proposal-installment-guide .pig-table{display:block;overflow-x:auto}}
+.proposal-installment-guide .pig-vat{margin:8px 0 2px;padding:8px 12px;border:1px solid #c9d8d0;border-radius:6px;background:#f4f8f6}
+.proposal-installment-guide .pig-vat p{margin:2px 0;font-size:13px;line-height:1.5;color:#17352e;word-break:keep-all}
+.proposal-installment-guide .pig-vat b{font-weight:800;color:#123d32}

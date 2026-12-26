@@ -163,7 +163,7 @@
    if(cashIndexes.includes(i)){
     const qs=scenarios.map(s=>s.devices[i]);
     const cardTag=d0.partnerCard?'<small class="pig-card">'+partnerCardLine(d0)+'</small>':'';
-    return '<tr><td class="pig-who"><b>가족 '+(i+1)+'</b></td><td class="pig-model">'+esc(d0.model+' '+d0.capacity+'GB')+cardTag+'</td><td class="pig-num"><strong>'+amount(qs[0].principal)+'</strong><small>완납 '+amount(d0.principal)+'</small></td>'+qs.map(q=>'<td class="pig-num"><strong>월 '+amount(q.payments[0]||0)+'</strong><small>이자 '+amount(q.fee)+'</small></td>').join('')+'</tr>';
+    return '<tr><td class="pig-who"><b>가족 '+(i+1)+'</b></td><td class="pig-model">'+esc(d0.model+' '+d0.capacity+'GB')+cardTag+'</td><td class="pig-num"><strong>'+amount(qs[0].principal)+'</strong><small>완납 원금 '+amount(d0.principal)+'</small><small>부가세 10% '+amount(qs[0].principal-d0.principal)+'</small></td>'+qs.map(q=>'<td class="pig-num"><strong>월 '+amount(q.payments[0]||0)+'</strong><small>이자 '+amount(q.fee)+'</small></td>').join('')+'</tr>';
    }
    if(d0&&d0.term){
     return '<tr class="pig-row-keep"><td class="pig-who"><b>가족 '+(i+1)+'</b></td><td class="pig-model">'+esc(d0.model+' '+d0.capacity+'GB')+'<small>기존 '+d0.term+'개월 할부</small></td><td class="pig-num"><span class="pig-muted">'+amount(d0.principal)+'</span><small>기존 유지</small></td>'+scenarios.map(()=>'<td class="pig-num"><span class="pig-muted">월 '+amount(d0.payments[0]||0)+'</span><small>기존 유지</small></td>').join('')+'</tr>';
@@ -187,14 +187,15 @@
   const cardNote=partnerCardNote(c.members,c.index)?'<p class="pv-note partner-card-line">'+partnerCardNote(c.members,c.index)+'</p>':'';
   const cardInq=partnerCardInquiry(c.members,c.index)?'<p class="pv-note partner-card-inquiry"><b>'+partnerCardInquiry(c.members,c.index)+'</b></p>':'';
   return '<section class="pv-section proposal-installment-guide" data-installment-carrier="'+c.index+'">'
-   +'<div class="pig-head"><div class="pig-title"><span class="pig-badge">'+esc(carriers[c.index])+' · 할부 전환 안내</span><h3>할부로 진행하면 월 요금이 얼마나 될까요?</h3><p>'+esc(intro)+' · 완납 기기를 24·30·36개월 할부로 전환했을 때의 가족 전체 예상 월 납부액입니다.</p></div></div>'
+   +'<div class="pig-head"><div class="pig-title"><span class="pig-badge">'+esc(carriers[c.index])+' · 할부 전환 안내</span><h3>할부로 진행하면 월 요금이 얼마나 될까요?</h3><p>'+esc(intro)+' · 완납 기기를 24·30·36개월 할부로 전환했을 때의 가족 전체 예상 월 납부액입니다. <b>할부 시 원금에 부가세 10%가 추가됩니다.</b></p></div></div>'
    +'<h4 class="pig-h">가족별 기기 할부 안내</h4>'
    +'<table class="pig-table pig-devices"><thead><tr><th>구분</th><th>기기</th><th>할부원금</th><th>24개월</th><th>30개월</th><th>36개월</th></tr></thead><tbody>'+deviceRowsHtml+'</tbody>'+deviceFootHtml+'</table>'
+   +'<div class="pig-vat">'+cashIndexes.map(i=>{const d0=origDevices[i],loan=scenarios[0].devices[i].principal;return '<p>가족 '+(i+1)+' · '+esc(d0.model+' '+d0.capacity+'GB')+' · 할부 시 원금 <b>'+amount(d0.principal)+'</b>에 부가세 10%(<b>'+amount(loan-d0.principal)+'</b>)가 추가되어 할부원금 <b>'+amount(loan)+'</b>이 적용됩니다.</p>';}).join('')+'</div>'
    +'<h4 class="pig-h">기간별 가족 전체 예상 월 납부액 비교</h4>'
    +'<table class="pig-table pig-compare"><thead><tr><th>납부 방식</th><th>처음 월요금 (1개월차)</th><th>유지기간 후 ('+later+'개월차)</th><th>완납 대비 월 차이</th></tr></thead><tbody>'+compareRowsHtml+'</tbody></table>'
    +payoutNote+cardNote+cardInq
    +'<ul class="pig-note-list">'
-   +'<li>할부원금은 완납 기기값(제휴카드·부가서비스 조건 반영)에 할부 추가금(10%)을 더한 금액이며, <b>연 5.9% 원리금균등상환</b> 기준입니다. 마지막 회차는 원 단위 반올림에 따라 조정됩니다.</li>'
+   +'<li>할부 시 원금(완납 기기값, 제휴카드·부가서비스 조건 반영)에 <b>부가세 10%</b>가 추가되어 할부원금이 적용되며, 월 할부금은 <b>연 5.9% 원리금균등상환</b> 기준입니다. 마지막 회차는 원 단위 반올림에 따라 조정됩니다.</li>'
    +'<li>예상 월 납부액에는 휴대폰 통신요금·기기 할부금(기존 할부 회선 포함)·보험·부가서비스'+(data.mobileOnly?'':'·인터넷·TV')+'가 모두 포함되어 있습니다.</li>'
    +'<li>실제 청구액은 개통일·결합 적용일에 따른 일할 계산, 카드사·통신사 조건에 따라 달라질 수 있습니다.</li>'
    +'</ul></section>';

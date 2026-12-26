@@ -965,3 +965,8 @@
     margin-bottom: 2.5pt !important;
   }
 }
+@media print {
+  .proposal-installment-guide .pig-vat { margin: 6pt 0 2pt !important; padding: 4pt 7pt !important; border: 0.8pt solid #123d32 !important; border-radius: 3pt !important; background: #fff !important; break-inside: avoid; }
+  .proposal-installment-guide .pig-vat p { margin: 1.5pt 0 !important; font-size: 9pt !important; line-height: 1.4 !important; color: #111 !important; word-break: keep-all; }
+  .proposal-installment-guide .pig-vat b { font-weight: 800 !important; }
+}

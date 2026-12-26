@@ -168,7 +168,7 @@
     const style = doc.createElement('style');
     style.textContent = cssForPrint(doc) + `
       html,body{margin:0!important;padding:0!important;background:white!important;width:${PAGE_WIDTH}mm!important}
-      main{width:${PAGE_WIDTH}mm!important;max-width:none!important;margin:0!important;padding:0!important}
+      body>main{display:block!important}main{width:${PAGE_WIDTH}mm!important;max-width:none!important;margin:0!important;padding:0!important}
       main>section,#paper,#switch-paper,#proposal-paper{display:block!important;border:0!important;margin:0!important;padding:0!important;background:white!important}
       .print-sheet{position:relative;width:${PAGE_WIDTH}mm!important;height:${PAGE_HEIGHT}mm!important;box-sizing:border-box!important;margin:0!important;padding:0 4mm 8mm!important;border:0!important;border-radius:0!important;overflow:visible!important;break-before:auto!important;break-after:page!important;page-break-before:auto!important;page-break-after:always!important}
       .print-sheet:last-child{break-after:auto!important;page-break-after:auto!important}

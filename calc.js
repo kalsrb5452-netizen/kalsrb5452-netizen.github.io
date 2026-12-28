@@ -175,7 +175,7 @@ function calculatePhase(index,chosen,members,conditions,quote,month=1){
   const skTvLines=Math.min(conditions.tv,2,quote.skTvLines===''||quote.skTvLines==null?1:Number(quote.skTvLines));
   const group=(name, discounts, net, tvDiscount=0)=>{
     const wiredInternetDiscount=Math.min(homeInternet,internet);
-    const internetDiscount=Math.min(index===1?Math.max(homeInternet,net):homeInternet+net,internet);
+    const internetDiscount=Math.min(index===2?homeInternet+net:Math.max(homeInternet,net),internet);
     const eligibleTvDiscount=index===0
       ?sum(tvRows.slice(0,skTvLines).map(row=>Math.min(1100,row.channel??0)))
       :tvRows[0]?.channel??0;

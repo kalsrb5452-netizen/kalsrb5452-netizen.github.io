@@ -1,0 +1,23 @@
+#internet-docs{margin:22px 0}
+.id-panel{border:1px solid #c9d8cf;border-radius:12px;background:#fff;padding:18px 20px}
+.id-panel-preview{margin-top:6px}
+.id-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.id-head h2{margin:0 0 6px;font-size:20px;color:#17352e}
+.id-head p{margin:0;font-size:13px;color:#5d7167}
+.id-actions{display:flex;gap:8px;flex-wrap:wrap}
+.id-import-label{margin:8px 0 0;font-size:13px;color:#0b4a8b}
+.id-import-label:empty{display:none}
+.id-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;margin-top:14px}
+.id-field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#33443c;min-width:0}
+.id-field input,.id-field select{width:100%;box-sizing:border-box;font:inherit;padding:8px 9px;border:1px solid #b7c9bd;border-radius:7px;background:#fff;color:#17352e}
+.id-summary{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:14px;padding:12px 14px;background:#f0f5f2;border-radius:8px;font-size:14px;color:#17352e}
+.id-summary .id-final strong{font-size:20px;color:#175749}
+.id-print{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.id-print button{font:inherit;border:1px solid #175749;background:#175749;color:#fff;padding:11px 16px;border-radius:7px;cursor:pointer;font-weight:700}
+.id-print button.outline{background:#fff;color:#175749}
+@media(max-width:900px){.id-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.id-grid{grid-template-columns:1fr}}
+@media print{#internet-docs{display:none!important}}
+/* 2026-12-28 사장님 지시: 휴대폰 고객안내서 번호이동 합산청구 안내 */
+.purchase-required li.purchase-mnp-billing{border:1.5px solid #b3261e;background:#fff4f2;border-radius:6px;padding:8px 10px;margin:6px 0}
+.purchase-required li.purchase-mnp-billing>strong{color:#b3261e;font-size:1.05em}

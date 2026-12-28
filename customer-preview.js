@@ -38,6 +38,8 @@
     html+='<div class="pv-saving"><strong>'+horizon+'개월 동안 비교하면</strong>'+diffs+'</div><p class="pv-note">요금제 변경일과 부가서비스 해지일은 매장에서 직접 연락드려 안내해 드립니다.</p>';
    }else html+=block('기간별 월 납부액',monthlyTable(c,horizon))+block('이 날짜를 꼭 챙겨 주세요',schedules(c))+'<details class="pv-details"><summary>가입 상품과 할인 내역 자세히 보기</summary>'+planRows(c)+componentGuide(data,c.index,afterMonth(c))+'</details>';
   }
+  // 2026-12-28 사장님 지시: 고객용 미리보기 개통 고객 안내서에도 메인 고객안내서와 같은 필독사항(번호이동 시 유심비·이전 사용 요금 합산 청구 안내 포함)을 표시.
+  if(view==='customer'&&typeof customerPurchaseNotice==='function')html+=customerPurchaseNotice(c.result,data.mobileOnly);
   paper.innerHTML='<article class="pv-document'+(view==='proposal'?' pv-proposal':'')+'">'+html+foot+(view==='proposal'?proposalInstallmentPage(c,data):'')+'</article>';
   paper.querySelectorAll('details').forEach(detail=>{const section=document.createElement('section');section.className=detail.className+' pv-expanded';const summary=detail.querySelector(':scope > summary');if(summary){const title=document.createElement('h3');title.textContent=summary.textContent;summary.replaceWith(title);}section.append(...detail.childNodes);detail.replaceWith(section);});
  }

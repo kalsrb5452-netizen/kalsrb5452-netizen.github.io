@@ -40,6 +40,8 @@
       if (title) pieces.push(title.cloneNode(true));
       return pieces.length ? pieces : [node.cloneNode(true)];
     }
+    // 2026-12-28 사장님 지적 '부가서비스 짤린다': 고객제안서의 회선별 보험·부가서비스는 항목별로 쪼개지 않고 통째로 둔다.
+    if (node.matches?.('.pv-addon-section') && node.closest?.('.pv-proposal')) return [node.cloneNode(true)];
     if (node.matches?.('section, .pv-section, .pv-addon-section')) {
       const kids = Array.from(node.children);
       const rows = kids.filter(el => el.matches('.pv-family-device, .pv-plan, .pv-addon-card, .pv-dates > div'));
@@ -131,6 +133,14 @@
       }
       wrap(pay, end, 'print-keep-payment');
     }
+    // 2026-12-28 17:22 사장님 지적 '이거봐라 부가서비스 짤린다' / '안짤리게 나올 수 있게 좀 해봐라':
+    // 고객제안서 회선별 '보험·부가서비스'(제목 + 모든 항목 + 하단 안내 문구)는 한 장에 들어가면 페이지 사이에서 나뉘지 않게 한 묶음으로 둔다.
+    // 묶음이 한 장보다 크면 기존 방식대로 나눈다.
+    if (page.matches?.('.pv-proposal')) {
+      for (let i = 0; i < result.length; i++) {
+        if (result[i].matches?.('.pv-addon-section')) wrap(i, i, 'print-keep-addon');
+      }
+    }
     return result;
   }
   async function prepare(mode) {
@@ -183,6 +193,13 @@
       .print-sheet,.print-sheet *{box-sizing:border-box}
       .print-sheet .pv-document-head,.print-sheet .pv-document-aside,.print-sheet .pv-device-total,.print-sheet table,.print-sheet .price-asof{max-width:100%}
       .print-sheet .pv-document-head a{font-size:11pt}
+      /* 2026-12-28 사장님 지적 '부가서비스 짤린다': 고객제안서 보험·부가서비스 줄 간격만 조금 줄여(글자 크기 그대로)
+         회선별 보험·부가서비스 묶음이 앞 장 남은 자리나 한 장 안에 통째로 들어가게 한다. */
+      .print-sheet.pv-proposal .pv-addon-section > h3{margin-bottom:5px!important}
+      .print-sheet.pv-proposal .pv-addon-card{margin:2px 0!important;padding:3px 0!important}
+      .print-sheet.pv-proposal .pv-addon-benefit{margin:3px 0!important}
+      .print-sheet.pv-proposal .pv-addon-costline{margin-top:2pt!important}
+      .print-sheet.pv-proposal .pv-addon-section > .pv-note{margin:4px 0 0!important}
     `;
     doc.head.append(style);
     const section = doc.createElement('section'); section.id = mode === 'comparison' ? 'switch-comparison' : 'quote';

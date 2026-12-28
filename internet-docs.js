@@ -464,6 +464,126 @@
   window.internetDocHtml = kind => kind === 'guide' ? guideHtml() : proposalHtml();
   window.internetDocCompute = compute;
 
+
+  // ---------- 이미지 복사 (2026-12-28 17:20 사장님 지시 "인터넷 고객용 미리보기에서 열기 말고 휴대폰 고객용제안서처럼 이미지 복사할 수 있게 변경") ----------
+  // 휴대폰 고객용 제안서(quote-images.js)와 같은 방식: 인쇄용 A4 쪽을 html2canvas(scale 3, foreignObject)로 PNG로 만들고,
+  // 창을 열어 1쪽을 자동 복사하며, 쪽마다 '이 쪽 복사'·'이미지 저장'·(가능하면) '공유'를 둔다. 클립보드 쓰기는 navigator.clipboard.write + ClipboardItem('image/png').
+  let imgDialog = null, imgUrls = [], imgGeneration = 0, imgLoading = false;
+  function ensureImageDialog() {
+    if (imgDialog) return imgDialog;
+    imgDialog = document.createElement('dialog');
+    imgDialog.id = 'internet-doc-images';
+    imgDialog.setAttribute('aria-labelledby', 'internet-doc-images-title');
+    imgDialog.innerHTML = '<div class="image-dialog-head"><div><h2 id="internet-doc-images-title">카톡으로 보낼 인터넷 문서</h2><p>복사한 뒤 카카오톡 대화창에서 Ctrl+V로 붙여넣으세요. 여러 쪽은 한 쪽씩 복사해 보내주세요.</p></div><button type="button" class="outline" id="internet-doc-images-close">닫기</button></div><p class="image-progress" role="status"></p><p class="image-feedback" role="status"></p><div class="quote-image-pages"></div>';
+    document.body.append(imgDialog);
+    imgDialog.querySelector('#internet-doc-images-close').onclick = () => imgDialog.close();
+    imgDialog.addEventListener('close', () => { imgGeneration++; releaseImages(); });
+    return imgDialog;
+  }
+  function releaseImages() { imgUrls.forEach(url => URL.revokeObjectURL(url)); imgUrls = []; imgDialog?.querySelector('.quote-image-pages').replaceChildren(); }
+  async function copyImage(blob, page) {
+    const feedback = imgDialog.querySelector('.image-feedback');
+    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+      feedback.textContent = '이 브라우저에서는 이미지 복사를 지원하지 않습니다. ‘이미지 저장’ 또는 ‘공유’를 이용해 주세요.';
+      return false;
+    }
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+      feedback.textContent = page + '쪽 이미지 복사 완료 · 카카오톡에서 Ctrl+V로 붙여넣으세요.';
+      return true;
+    } catch {
+      feedback.textContent = '이미지를 만들었습니다. 아래 ‘이 쪽 복사’를 다시 누르거나 ‘이미지 저장’을 이용해 주세요.';
+      return false;
+    }
+  }
+  function buildImageFrame(kind) {
+    return new Promise(resolve => {
+      document.getElementById('internet-doc-image-frame')?.remove();
+      const frame = document.createElement('iframe');
+      frame.id = 'internet-doc-image-frame';
+      frame.dataset.kind = kind;
+      frame.setAttribute('aria-hidden', 'true');
+      frame.tabIndex = -1;
+      // 인쇄용 iframe(0×0)과 달리 이미지 렌더에는 A4 폭·높이가 필요해 화면 밖에 실제 크기로 둔다.
+      frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:900px;height:2600px;border:0;visibility:hidden';
+      frame.onload = () => resolve(frame);
+      frame.srcdoc = buildPrintHtml(kind);
+      document.body.append(frame);
+    });
+  }
+  async function openImages(kind) {
+    save();
+    const dlg = ensureImageDialog();
+    if (imgLoading) return;
+    imgLoading = true;
+    const task = ++imgGeneration;
+    releaseImages();
+    const pages = dlg.querySelector('.quote-image-pages');
+    const progress = dlg.querySelector('.image-progress');
+    const feedback = dlg.querySelector('.image-feedback');
+    const label = kind === 'guide' ? '인터넷 안내서' : '인터넷 제안서';
+    feedback.textContent = '';
+    progress.textContent = '내용이 잘리지 않도록 페이지를 편집하고 있습니다…';
+    dlg.querySelector('#internet-doc-images-title').textContent = label + ' 이미지';
+    if (!dlg.open) dlg.showModal();
+    let frame = null;
+    try {
+      if (typeof html2canvas !== 'function') throw new Error('이미지 생성 도구를 불러오지 못했습니다.');
+      frame = await buildImageFrame(kind);
+      const fd = frame.contentDocument;
+      await (fd.fonts?.ready || Promise.resolve());
+      const sheets = [...fd.querySelectorAll('.idoc-page')];
+      if (!sheets.length) throw new Error('문서 쪽을 찾지 못했습니다.');
+      const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+      for (let i = 0; i < sheets.length; i++) {
+        if (task !== imgGeneration) break;
+        progress.textContent = sheets.length + '쪽 중 ' + (i + 1) + '쪽 이미지 생성 중…';
+        // 앞 쪽 아래에 남은 쪽은 foreignObject 캡처에서 잘릴 수 있어, 휴대폰 제안서와 같이 한 쪽씩 문서 맨 위에 두고 찍는다.
+        fd.body.replaceChildren(sheets[i]);
+        fd.documentElement.scrollTop = 0; fd.body.scrollTop = 0;
+        await (fd.fonts?.ready || Promise.resolve());
+        const canvas = await html2canvas(sheets[i], {
+          backgroundColor: '#ffffff', scale: 3, logging: false, useCORS: true, foreignObjectRendering: true,
+          scrollX: 0, scrollY: 0, windowWidth: 794, windowHeight: 1123
+        });
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        canvas.width = 0; canvas.height = 0;
+        if (!blob) throw new Error('이미지를 만들지 못했습니다.');
+        if (task !== imgGeneration) break;
+        const url = URL.createObjectURL(blob); imgUrls.push(url);
+        const filename = '마징가텔레콤_' + label.replace(' ', '_') + '_' + date + '_' + (i + 1) + '쪽.png';
+        const card = document.createElement('article');
+        card.className = 'quote-image-card';
+        card.dataset.page = String(i + 1);
+        const title = document.createElement('h3'); title.textContent = (i + 1) + '쪽 / ' + sheets.length + '쪽';
+        const image = document.createElement('img'); image.src = url; image.alt = (i + 1) + '쪽 ' + label + ' 이미지'; image.width = 704; image.height = 1017;
+        const actions = document.createElement('div'); actions.className = 'actions';
+        const copyButton = document.createElement('button'); copyButton.type = 'button'; copyButton.textContent = '이 쪽 복사';
+        copyButton.onclick = () => copyImage(blob, i + 1);
+        const saveLink = document.createElement('a'); saveLink.className = 'outline'; saveLink.href = url; saveLink.download = filename; saveLink.textContent = '이미지 저장';
+        actions.append(copyButton, saveLink);
+        const file = new File([blob], filename, { type: 'image/png' });
+        if (navigator.canShare?.({ files: [file] })) {
+          const share = document.createElement('button'); share.type = 'button'; share.className = 'outline'; share.textContent = '공유';
+          share.onclick = async () => {
+            try { await navigator.share({ files: [file], title: '마징가텔레콤 ' + label }); }
+            catch (error) { if (error.name !== 'AbortError') feedback.textContent = '공유할 수 없습니다. 이미지를 저장한 뒤 카톡에 첨부해 주세요.'; }
+          };
+          actions.append(share);
+        }
+        card.append(title, actions, image); pages.append(card);
+        if (i === 0) await copyImage(blob, 1);
+      }
+      if (task === imgGeneration) progress.textContent = sheets.length + '쪽 준비 완료 · ' + label + '에는 입력한 개통자 정보와 송금계좌가 표시될 수 있으니 전송 전 확인해 주세요.';
+    } catch (error) {
+      if (task === imgGeneration) progress.textContent = '이미지 생성에 실패했습니다. 다시 시도해 주세요. ' + (error.message || '');
+    } finally {
+      frame?.remove();
+      imgLoading = false;
+    }
+  }
+  window.internetDocImages = openImages;
+
   // ---------- 입력 UI ----------
   const field = (label, key, attrs = '') => '<label class="id-field"><span>' + label + '</span><input data-idoc="' + key + '" value="' + esc(doc[key]) + '" ' + attrs + '></label>';
   const selectField = (label, key, options) => '<label class="id-field"><span>' + label + '</span><select data-idoc="' + key + '">' + options.map(([v, t]) => '<option value="' + esc(v) + '"' + (String(doc[key]) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>').join('') + '</select></label>';
@@ -502,7 +622,7 @@
       + '</div>'
       + '<div class="id-summary" data-idoc-summary></div>'
       + '<div class="id-print"><button type="button" id="' + (preview ? 'pv-' : '') + 'internet-proposal-print" data-idoc-act="proposal">인터넷 제안서 인쇄</button><button type="button" id="' + (preview ? 'pv-' : '') + 'internet-guide-print" data-idoc-act="guide">인터넷 안내서 인쇄</button>'
-      + (preview ? '' : '<button type="button" class="outline" data-idoc-act="open-preview">고객용 미리보기에서 열기</button>') + '</div>'
+      + '<button type="button" id="' + (preview ? 'pv-' : '') + 'internet-proposal-image" data-idoc-act="image-proposal">인터넷 제안서 이미지 복사</button><button type="button" id="' + (preview ? 'pv-' : '') + 'internet-guide-image" data-idoc-act="image-guide">인터넷 안내서 이미지 복사</button></div>'
       + '</div>';
   }
 
@@ -564,11 +684,8 @@
       if (a === 'proposal' || a === 'guide') printDoc(a);
       else if (a === 'import') importCurrent();
       else if (a === 'reset') { doc = defaults(); save(); rerenderAll(); }
-      else if (a === 'open-preview') {
-        save();
-        const packet = { version: 1, state: structuredClone(state), scope, carrier: document.getElementById('carrier')?.value || 'auto', proposalCarrier: document.getElementById('proposal-carrier')?.value || 'auto', createdAt: new Date().toISOString() };
-        window.open(new URL('customer-preview.html', location.href).href + '#quote=' + QuoteTransfer.encode(packet), '_blank');
-      }
+      else if (a === 'image-proposal') openImages('proposal');
+      else if (a === 'image-guide') openImages('guide');
     });
     const s = root.querySelector('[data-idoc-summary]'); if (s) s.innerHTML = summaryHtml();
   }

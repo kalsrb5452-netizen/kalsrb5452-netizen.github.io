@@ -780,6 +780,32 @@
 .partner-card-guide table { table-layout: auto; }
 .partner-card-guide .pcg-info td, .partner-card-guide .pcg-info th, .partner-card-guide .pcg-line, .partner-card-guide .pcg-sub { white-space: normal !important; word-break: keep-all; overflow-wrap: anywhere; }
 .partner-card-guide .pcg-info th { width: 26%; }
+
+/* 2026-12-29 고객안내서 제휴카드 쪽 주의사항. 기존 항목 순서는 유지하고 여백만 조정 */
+.partner-card-guide .pcg-head { padding: 0 0 4pt; }
+.partner-card-guide .pcg-title h3 { margin-top: 2pt; }
+.partner-card-guide .pcg-qr img { height: 48pt; }
+.partner-card-guide .pcg-h { margin: 5pt 0 2pt; }
+.partner-card-guide .pcg-tiers th { padding-top: 2pt; padding-bottom: 2pt; }
+.partner-card-guide .pcg-tiers td { padding-top: 2pt; padding-bottom: 2pt; }
+.partner-card-guide .pcg-tiers td strong { font-size: 11.5pt; }
+.partner-card-guide .pcg-tiers td small { display: inline; margin-left: 4pt; }
+.partner-card-guide .pcg-info th { padding-top: 2pt; padding-bottom: 2pt; vertical-align: middle; }
+.partner-card-guide .pcg-info td { padding-top: 2pt; padding-bottom: 2pt; line-height: 1.3; }
+.partner-card-guide .pcg-info td .pcg-inline { display: inline-block; margin-right: 8pt; max-width: 100%; }
+.partner-card-guide .pcg-notices { margin-top: 6pt; padding: 5pt 7pt; border: 1pt solid #b3261e; border-radius: 4pt; background: #fff7f6 !important; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.partner-card-guide .pcg-notices .pcg-important { margin: 0; font-size: 11pt !important; line-height: 1.35; font-weight: 800; color: #a51d16 !important; word-break: keep-all; overflow-wrap: anywhere; }
+.partner-card-guide .pcg-cautions { margin: 3pt 0 0; padding: 0 0 0 13pt; list-style: disc; }
+.partner-card-guide .pcg-cautions li { margin: 1pt 0 0; padding: 0; font-size: 8.8pt; line-height: 1.3; color: #222; word-break: keep-all; overflow-wrap: anywhere; }
+.partner-card-guide .pcg-cautions li .pcg-store-notice { font-weight: 800; font-size: 9.6pt; color: #a51d16 !important; }
+#pv-paper .partner-card-guide { font-family: Arial, 'Malgun Gothic', sans-serif; margin-top: 25px !important; }
+#pv-paper .partner-card-guide table { width: 100%; border-collapse: collapse; }
+#pv-paper .partner-card-guide th, #pv-paper .partner-card-guide td { border-bottom: 0.35pt solid #cfcfcf; }
+#pv-paper .partner-card-guide .pcg-tiers th { background: #f4f6f5 !important; }
+@media print {
+ #pv-paper .partner-card-guide { break-before: page; page-break-before: always; break-inside: avoid; page-break-inside: avoid; margin-top: 0 !important; }
+}
+#pv-paper .pcg-preview-date { display:flex; justify-content:space-between; margin-top:10pt; padding-top:5pt; border-top:0.5pt solid #cfcfcf; font-size:9pt; color:#111; }
 @media screen and (max-width: 600px) {
   .partner-card-guide .pcg-head { flex-wrap: wrap; }
   .partner-card-guide .pcg-tiers th, .partner-card-guide .pcg-tiers td { white-space: normal !important; padding: 4pt 3pt; font-size: 9.5pt; }

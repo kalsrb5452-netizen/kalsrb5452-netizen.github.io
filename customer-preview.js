@@ -16,6 +16,17 @@
  function planRows(c){return c.members.map((m,i)=>{const rule=simHoldingRule(c.index,m),first=c.result.initial.chosen[i],after=c.result.after.chosen[i];const items=extras.filter(e=>e[0]===carriers[c.index]&&(m.options[c.index].insurance===e[1]||m.options[c.index].extras.includes(e[1])));return '<div class="pv-plan"><b>가족 '+(i+1)+'</b><div><strong>'+esc(short(first))+'</strong><span>'+esc(dataAllowance(first))+' · 기본료 '+amount(first[2])+'</span><small>'+(rule?rule.days+'일 유지':'선택한 조건으로 이용')+'</small></div><div><strong>유지 후 '+esc(short(after))+'</strong><span>휴대폰 통신요금 '+amount(c.result.after.fees[i]-c.result.after.discounts[i]-c.result.after.selectionDiscounts[i]-c.result.after.welfareDiscounts[i])+'/월</span></div>'+(items.length?'<div class="pv-addons"><b>가입하는 보험·부가서비스</b>'+items.map(e=>'<span>'+esc(e[1])+' · '+amount(e[2])+'/월 · '+esc(extraHoldingLabel(e))+'</span>').join('')+'</div>':'')+'</div>';}).join('');}
  function schedules(c){const rows=customerScheduleRows(c.index,c.members,c.result);if(!rows.length)return '<p>예정된 요금제 변경·부가서비스 해지 일정이 없습니다.</p>';return '<div class="pv-dates">'+rows.map(r=>'<div><strong>'+new Date(r.time).toISOString().slice(0,10)+'</strong><span>가족 '+(r.member+1)+' · '+esc(r.action)+'</span><b>'+esc(r.changeTo||r.target)+'</b></div>').join('')+'</div><p class="pv-note">정지기간은 유지일수에서 제외됩니다. 변경·해지 당일에 매장으로 연락 주세요.</p>';}
  function monthlyTable(c,horizon){const grouped=[];c.monthly.forEach((m,i)=>{const prev=grouped.at(-1);if(prev&&prev.value===m.total)prev.end=i+1;else grouped.push({start:i+1,end:i+1,value:m.total});});return '<table class="pv-month-table"><thead><tr><th>사용 기간</th><th>가족 전체 월 납부액</th></tr></thead><tbody>'+grouped.filter(g=>g.start<=horizon).map(g=>'<tr><td>'+g.start+(g.end!==g.start?'~'+Math.min(g.end,horizon):'')+'개월차</td><td>'+amount(g.value)+'</td></tr>').join('')+'</tbody></table>';}
+ function previewPartnerCardPages(c){
+  const holder=document.createElement('div');
+  holder.innerHTML=window.partnerCardGuidePages(c);
+  holder.querySelectorAll('.partner-card-guide').forEach(section=>{
+   const date=document.createElement('div');date.className='pcg-preview-date';
+   const d=document.createElement('span');d.textContent='시세 기준일 '+priceAsOf();
+   const store=document.createElement('span');store.textContent='마징가텔레콤 · 010-3896-8486';
+   date.append(d,store);section.append(date);
+  });
+  return holder.innerHTML;
+ }
  function draw(){
   const data=switchComparisonData(),valid=(data.cases||[]).filter(c=>c.result),paper=document.getElementById('pv-paper');
   document.getElementById('pv-example').textContent=example?'예시 견적 · 실제 조건은 ‘견적 조건 변경’에서 입력하세요.':'입력한 실제 견적 조건';
@@ -40,7 +51,7 @@
   }
   // 2026-12-28 사장님 지시: 고객용 미리보기 개통 고객 안내서에도 메인 고객안내서와 같은 필독사항(번호이동 시 유심비·이전 사용 요금 합산 청구 안내 포함)을 표시.
   if(view==='customer'&&typeof customerPurchaseNotice==='function')html+=customerPurchaseNotice(c.result,data.mobileOnly);
-  paper.innerHTML='<article class="pv-document'+(view==='proposal'?' pv-proposal':'')+'">'+html+foot+(view==='proposal'?proposalInstallmentPage(c,data):'')+'</article>';
+  paper.innerHTML='<article class="pv-document'+(view==='proposal'?' pv-proposal':'')+'">'+html+foot+(view==='proposal'?proposalInstallmentPage(c,data):'')+(view==='customer'&&typeof window.partnerCardGuidePages==='function'?previewPartnerCardPages(c):'')+'</article>';
   paper.querySelectorAll('details').forEach(detail=>{const section=document.createElement('section');section.className=detail.className+' pv-expanded';const summary=detail.querySelector(':scope > summary');if(summary){const title=document.createElement('h3');title.textContent=summary.textContent;summary.replaceWith(title);}section.append(...detail.childNodes);detail.replaceWith(section);});
  }
 

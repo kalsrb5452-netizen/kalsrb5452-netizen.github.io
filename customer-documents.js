@@ -103,8 +103,8 @@
   const put=(label,html)=>{if(html)rows.push('<tr><th scope="row">'+label+'</th><td>'+html+'</td></tr>');};
   const lines=a=>(a||[]).filter(Boolean).map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('');
   put('할인 방식·기간',esc([x.kind,x.base.cond?'['+x.base.cond+']':'',x.base.note||''].filter(Boolean).join(' · ')));
-  put('기본 할인',x.base.tiers.map(t=>'<span class="pcg-line">'+pcgTier(t[0])+' '+pcgWon(t[1])+'</span>').join(''));
-  const promoBlock=p=>'<b class="pcg-sub">'+esc(p.title)+'</b>'+String(p.text||'').split(' / ').map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('')+p.tiers.map(t=>'<span class="pcg-line">'+pcgTier(t[0])+' '+pcgWon(t[1])+(t[2]?' ('+esc(t[2])+')':'')+'</span>').join('');
+  put('기본 할인',x.base.tiers.map(t=>'<span class="pcg-line pcg-inline">'+pcgTier(t[0])+' '+pcgWon(t[1])+'</span>').join(''));
+  const promoBlock=p=>'<b class="pcg-sub">'+esc(p.title)+'</b>'+String(p.text||'').split(' / ').map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('')+p.tiers.map(t=>'<span class="pcg-line pcg-inline">'+pcgTier(t[0])+' '+pcgWon(t[1])+(t[2]?' ('+esc(t[2])+')':'')+'</span>').join('');
   if(x.promo)put('프로모션',promoBlock(x.promo));
   if(x.promo2)put('프로모션2',promoBlock(x.promo2));
   put('유의사항',lines(x.promoNotes));
@@ -118,6 +118,67 @@
   put('전월실적 미포함 항목',esc(x.excl||''));
   return '<table class="pcg-info"><tbody>'+rows.join('')+'</tbody></table>';
  }
+ // 2026-12-29 사장님 지시: 고객안내서 제휴카드 쪽 주의사항. 공식 카드사·통신사 안내에서 확인한 조건만 사용.
+ // 2026-12-29 19:10 사장님 지시: 5번 항목은 3사 공통 '카드 발급 후 카드번호와 유효기간을 매장에 꼭 알려 주세요.'(굵게), 연회비는 카드별 공식 확인값.
+ const pcgStoreNotice='카드 발급 후 카드번호와 유효기간을 매장에 꼭 알려 주세요.';
+ // 카드별 연회비(국내전용 · 해외겸용). 공식 카드사 페이지 확인값, 현대카드·NH농협카드는 카드사 페이지 접속 불가로 통신사 공식 제휴카드 페이지 값.
+ const pcgAnnualFees={
+  'SKT-5':'연회비 20,000원 (국내전용·해외겸용 Mastercard 동일)',
+  'SKT-6':'연회비 25,000원 (국내전용·해외겸용 VISA 동일)',
+  'SKT-7':'연회비 50,000원 (해외겸용 AMEX, 국내전용 없음)',
+  'SKT-8':'연회비 20,000원 (국내전용·해외겸용 VISA·AMEX)',
+  'SKT-9':'연회비 20,000원 (국내전용·해외겸용 VISA)',
+  'SKT-10':'연회비 국내전용(S&) 12,000원 · 해외겸용(Visa) 15,000원',
+  'SKT-11':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
+  'SKT-12':'연회비 국내전용 27,000원 · 해외겸용(Mastercard) 30,000원',
+  'SKT-13':'연회비 W 15,000원 · VISA 17,000원',
+  'SKT-14':'연회비 25,000원 (국내전용·해외겸용 VISA·Mastercard 동일)',
+  'SKT-15':'연회비 25,000원 (국내·해외 동일)',
+  'KT-18':'연회비 20,000원 (국내전용·해외겸용 Mastercard 동일)',
+  'KT-19':'연회비 25,000원 (국내전용·해외겸용 Mastercard 동일)',
+  'KT-20':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
+  'KT-21':'연회비 20,000원 (국내전용·해외겸용 VISA·AMEX 동일)',
+  'KT-22':'연회비 30,000원 (국내전용·해외겸용 VISA 동일)',
+  'KT-23':'연회비 30,000원 (국내전용·해외겸용 VISA 동일)',
+  'KT-24':'연회비 25,000원 (국내·해외 동일)',
+  'KT-25':'연회비 25,000원 (국내전용·해외겸용 MasterCard 동일)',
+  'KT-26':'연회비 국내전용 20,000원 · 해외겸용(Visa) 23,000원',
+  'KT-27':'연회비 25,000원 (국내전용·해외겸용 VISA·Mastercard 동일)',
+  'KT-28':'연회비 25,000원 (국내전용·해외겸용 VISA 동일)',
+  'LGU-31':'연회비 20,000원 (국내전용·해외겸용 VISA 동일)',
+  'LGU-32':'연회비 20,000원 (국내·해외 VISA·MasterCard·AMEX 동일)',
+  'LGU-33':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
+  'LGU-34':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
+  'LGU-35':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
+  'LGU-36':'연회비 25,000원 (국내전용·국내외겸용 Mastercard 동일)',
+  'LGU-38':'연회비 25,000원 (국내전용·해외겸용 Mastercard 동일)',
+  'LGU-39':'연회비 25,000원 (국내전용·해외겸용 VISA·Mastercard 동일)',
+  'LGU-40':'연회비 25,000원 (국내전용·해외겸용 Mastercard·JCB 동일)',
+  'LGU-41':'연회비 25,000원 (국내·해외 동일)',
+  'LGU-42':'연회비 20,000원 (국내·해외 동일)'
+ };
+ function pcgCautions(x,id){
+  const kb=['SKT|T 라이트 KB국민카드','KT|KT 할부 Plus KB국민카드','LG U+|LGU+ 라이트할부 ‖ KB국민카드'];
+  const key=x.carrier+'|'+x.name;
+  const store='<strong class="pcg-store-notice">'+esc(pcgStoreNotice)+'</strong>';
+  let items=[];
+  if(kb.includes(key)){
+   items=[
+    esc('전월 1일~말일 실적이 30만원 미만이면 기본 할인이 적용되지 않습니다. 최초 발급 시 실적 유예는 카드사에 확인해 주세요.'),
+    esc('할인금액은 이 카드의 월 청구금액에서 차감됩니다. 공과금·상품권 등은 실적에서 제외되고, 취소금액은 실적에서 차감됩니다.'),
+    esc('연회비 20,000원은 발급일 기준으로 매년 청구되며, 면제 조건이 없습니다.'),
+    esc('전월 말 할부 잔액이 없으면 기본 할인금액이 달라지며, 카드 할부를 모두 갚아도 통신사 약정은 유지됩니다.'),
+    store
+   ];
+  }else{
+   const fee=pcgAnnualFees[id];
+   if(fee)items.push(esc(fee));
+   items.push(store);
+  }
+  return '<div class="pcg-notices"><p class="pcg-important">※ 제휴카드 할인 조건·금액 등 모든 카드 혜택은 발급 전 카드사에 직접 한 번 더 확인해 주세요.</p>'
+   +'<ul class="pcg-cautions">'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>';
+ }
+
  function partnerCardGuidePages(c){
   const det=window.PARTNER_CARD_DETAILS||{};
   return selectedPartnerCards(c).map(id=>{
@@ -128,6 +189,7 @@
    return '<section class="pv-section partner-card-guide" data-partner-card="'+esc(id)+'"><div class="pcg-head"><div class="pcg-title"><span class="pcg-badge">'+esc(x.carrier)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(sub)+'</p></div>'+(x.qrImage?'<div class="pcg-qr"><img src="'+esc(x.qrImage)+'" alt="'+esc(x.name)+' 발급·이벤트 QR"><span>발급·이벤트 QR</span></div>':'')+'</div>'
     +'<h4 class="pcg-h">전월실적별 월 할인액</h4><table class="pcg-tiers"><thead><tr><th>전월실적 구간</th><th>월 할인액</th><th>24개월 총 할인액</th><th>프로모션</th></tr></thead><tbody>'+main.map(t=>'<tr><td>'+pcgTier(t[0])+'</td><td><strong>'+pcgWon(t[1])+'</strong>'+(t[2]?'<small>'+esc(t[2])+'</small>':'')+'</td><td>'+pcgWon(t[1]*24)+'</td><td>'+promoLabel+'</td></tr>').join('')+'</tbody></table>'
     +'<h4 class="pcg-h">카드 기본 정보</h4>'+pcgRows(x)
+    +pcgCautions(x,id)
     +'<p class="pv-note pcg-source">제휴카드 안내서 2026년 12월 기준. 혜택 내용은 카드사 사정에 따라 바뀔 수 있으니 자세한 내용은 카드사 안내를 확인해 주세요.</p></section>';
   }).join('');
  }
@@ -202,6 +264,7 @@
  }
 
  window.proposalInstallmentPage=proposalInstallmentPage;
+ window.partnerCardGuidePages=partnerCardGuidePages;
  proposalGuide=(data,index)=>documentHtml('proposal',data,String(index));
  switchComparisonGuide=data=>documentHtml('comparison',data);
  customerQuote=result=>documentHtml('customer',switchComparisonData(),String(result.index));

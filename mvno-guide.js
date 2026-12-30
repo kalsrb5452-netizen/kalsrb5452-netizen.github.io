@@ -1,10 +1,5 @@
 // 2026-12-30 사장님 지시: 상단 메뉴 '알뜰유심 안내서' → A4 고객용 안내서 바로 인쇄
-// 요금제 정보 출처(확인일 2026-12-30): KT스카이라이프 공식 온라인샵
-//  - https://www.skylife.co.kr/product/mobile/goods/pl22bs575 (모두 충분 1.5GB+)
-//  - https://www.skylife.co.kr/center/consult/FAQ/detail?id=2086 (eSIM 발급 비용)
-//  - https://www.skylife.co.kr/center/consult/FAQ/detail?id=277 (소액결제)
-//  - https://www.skylife.co.kr/center/consult/FAQ/detail?id=217 (가입 시 자동 차단 서비스)
-//  - https://www.skylife.co.kr/directOrder/mobile/application/esim (번호이동 3개월 제한)
+// 2026-12-30 사장님 지시: 유지기간 미유지 시 정액 20만 원 환수 안내, 주의사항 삭제
 (() => {
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isIso = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
@@ -49,26 +44,17 @@
     '.mv-info td{width:28%}',
     '.mv-fill{display:inline-block;min-width:100%;border-bottom:0.4pt dotted #888;line-height:1.25;min-height:1.25em}',
     '.mv-fill.mv-filled{border-bottom:0}',
-    '.mv-sec{margin:3mm 0 1.5mm;font-size:12.5pt;font-weight:800;color:#175749;display:flex;align-items:center;gap:2mm}',
-    '.mv-sec::before{content:"";display:inline-block;width:1.6mm;height:5mm;background:#175749;border-radius:1mm}',
-    '.mv-plan{width:100%;border-collapse:collapse;table-layout:fixed}',
-    '.mv-plan th,.mv-plan td{border:0.8pt solid #9fb8ab;padding:1.2mm 3mm;font-size:10.5pt;vertical-align:middle;box-sizing:border-box}',
-    '.mv-plan th{width:22%;background:#f3f7f5;color:#17352e;font-weight:700;text-align:center}',
-    '.mv-plan td.mv-c{text-align:center}',
-    '.mv-plan .mv-price{font-size:13pt;font-weight:800;color:#17352e}',
-    '.mv-keep{margin-top:3mm;border:1.8pt solid #c62828;border-radius:2.5mm;background:#fff5f4;padding:2.4mm 5mm 2.4mm}',
-    '.mv-keep h2{margin:0 0 1.4mm;font-size:14.5pt;color:#c62828;text-align:center}',
-    '.mv-keep p{margin:0.9mm 0;font-size:11.2pt;line-height:1.45;color:#1f2d28}',
-    '.mv-keep p.mv-strong{font-weight:800;color:#b3261e;font-size:12.5pt}',
-    '.mv-keep .mv-end{margin-top:1.4mm;text-align:center;font-size:11.5pt}',
-    '.mv-keep .mv-end b{font-size:12.5pt;color:#b3261e}',
-    '.mv-notes{margin:0;padding:2.2mm 5mm 2.2mm 9mm;background:#fbfcfb;border:0.8pt solid #d8e2df;border-radius:2.5mm}',
-    '.mv-notes li{font-size:10pt;line-height:1.38;margin:0.5mm 0;padding:0.2mm 0}',
-    '.mv-notes li b{color:#17352e}',
-    '.mv-agree{margin-top:3mm;border:0.8pt solid #d8e2df;border-radius:2.5mm;background:#f7f9f8;text-align:center;padding:2.4mm 5mm 2mm}',
-    '.mv-agree p{margin:0.5mm 0;font-size:11pt;line-height:1.45;color:#1f2d28}',
-    '.mv-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2mm;font-size:11.5pt;padding:2.5mm 4mm 0;border-top:0.5pt dashed #c9d8cf}',
-    '.mv-sign .mv-fill{min-width:0;width:34mm;display:inline-block}',
+    '.mv-keep{margin-top:10mm;border:1.8pt solid #c62828;border-radius:2.5mm;background:#fff5f4;padding:11mm 9mm 10mm;text-align:center}',
+    '.mv-keep h2{margin:0 0 9mm;font-size:19pt;color:#c62828;text-align:center}',
+    '.mv-keep p{margin:5mm 0 0;font-size:13.5pt;line-height:1.6;color:#1f2d28;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}',
+    '.mv-keep p.mv-strong{font-weight:800;color:#b3261e;font-size:16.5pt}',
+    '.mv-keep p.mv-penalty{margin-top:6mm;padding:5mm 3mm;background:#fff;border:1pt solid #e5aaa5;border-radius:2mm;font-weight:800;color:#c62828;font-size:19pt;line-height:1.4}',
+    '.mv-keep .mv-end{margin-top:9mm;padding-top:6mm;border-top:0.6pt dashed #e5aaa5;text-align:center;font-size:14pt}',
+    '.mv-keep .mv-end b{font-size:16pt;color:#b3261e}',
+    '.mv-agree{margin-top:10mm;border:0.8pt solid #d8e2df;border-radius:2.5mm;background:#f7f9f8;text-align:center;padding:8mm 6mm 7mm}',
+    '.mv-agree p{margin:0.5mm 0;font-size:13pt;line-height:1.6;color:#1f2d28;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}',
+    '.mv-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:7mm;font-size:13pt;padding:7mm 4mm 0;border-top:0.5pt dashed #c9d8cf}',
+    '.mv-sign .mv-fill{min-width:0;width:38mm;display:inline-block;text-align:center}',
     '.mv-foot{position:absolute;left:13mm;right:13mm;bottom:6mm;display:flex;justify-content:space-between;border-top:0.6pt solid #999;padding-top:1.5mm;font-size:8.5pt;color:#444}'
   ].join('\n');
 
@@ -76,7 +62,7 @@
     const end = v.open ? addDays(v.open, 186) : '';
     return '<div class="mv-page">'
       + '<header class="mv-head"><div><b class="mv-brand">마징가텔레콤 (신정점)</b><h1>알뜰유심 개통 안내서</h1>'
-      + '<p>KT 스카이라이프 모바일 · 모두 충분 1.5GB+ · 꼭 확인하실 사항</p></div>'
+      + '<p>KT 스카이라이프 모바일 · 모두 충분 1.5GB+ · 필수 유지기간 안내</p></div>'
       + '<div class="mv-aside"><b>담당자 김민규</b><a>010-3896-8486</a><span>울산 남구 팔등로 63</span></div></header>'
       + '<table class="mv-info"><tbody>'
       + '<tr><th>고객명</th><td>' + fill(v.name, 'mv-name') + '</td><th>휴대폰번호</th><td>' + fill(v.phone, 'mv-phone') + '</td></tr>'
@@ -84,23 +70,12 @@
       + '</tbody></table>'
       + '<section class="mv-keep"><h2>★ 필수 유지기간 안내 ★</h2>'
       + '<p class="mv-strong">개통일을 포함해 187일 동안 회선을 꼭 유지해 주세요.</p>'
-      + '<p>이 기간에 해지, 번호이동(다른 통신사로 이동), 명의변경, 정지를 하시면 개통 혜택이 회수될 수 있습니다.</p>'
+      + '<p class="mv-penalty">유지기간을 지키지 않으시면 정액 20만 원이 환수됩니다.</p>'
+      + '<p>이 기간에 해지, 번호이동(다른 통신사로 이동), 명의변경, 정지를 하시면 유지기간 미유지에 해당합니다.</p>'
       + '<p>요금제 변경을 원하시면 변경 전에 매장에 먼저 문의해 주세요.</p>'
       + '<p class="mv-end">필수 유지 만료일 : <b>' + (end ? korDate(end) : '________년 ______월 ______일') + '</b></p>'
       + '</section>'
-      + '<div class="mv-sec">주의사항</div>'
-      + '<ol class="mv-notes">'
-      + '<li><b>데이터</b> — 기본 1.5GB를 다 쓰면 최대 400kbps 속도로 계속 이용할 수 있습니다.</li>'
-      + '<li><b>요금</b> — 약정 조건 없이 평생 월 6,900원 그대로 이용할 수 있는 요금제입니다. 월 중간에 가입·해지하면 기본료와 기본 제공량은 일할 계산됩니다.</li>'
-      + '<li><b>테더링(핫스팟)</b> — 기본 제공량 1.5GB 안에서만 이용할 수 있고, 넘으면 초과 요금(MB당 22.55원, 부가세 포함)이 나옵니다.</li>'
-      + '<li><b>영상/부가통화</b> — 대표번호(15XX·16XX), 050X 등은 영상/부가통화 30분 안에서 이용하며, 넘으면 초과 요금이 나옵니다.</li>'
-      + '<li><b>eSIM</b> — eSIM은 새로 내려받을 때마다 발급 비용 2,750원(부가세 포함)이 나옵니다. 휴대폰을 바꾸면 eSIM을 다시 발급받아야 합니다.</li>'
-      + '<li><b>소액결제</b> — 개통할 때 휴대폰 소액결제가 자동으로 차단됩니다. 쓰시려면 고객센터(1588-3002)에 차단 해제를 요청해 주세요.</li>'
-      + '<li><b>해외 로밍</b> — 해외 로밍 중 음성·영상통화와 문자 발신이 자동으로 차단됩니다(문자 수신만 가능). 쓰시려면 홈페이지나 앱에서 해제해 주세요.</li>'
-      + '<li><b>번호이동 제한</b> — 지금 쓰는 통신사에서 가입·번호이동·명의변경한 지 3개월이 지나지 않았으면 번호이동이 제한될 수 있습니다.</li>'
-      + '<li><b>변경·해지</b> — 해지·번호이동·명의변경·요금제 변경 등은 매장(담당 김민규 010-3896-8486)으로 먼저 연락해 주세요.</li>'
-      + '</ol>'
-      + '<div class="mv-agree"><p>위 알뜰유심 필수 유지기간(개통일 포함 187일), 주의사항을 모두 확인했습니다.</p>'
+      + '<div class="mv-agree"><p>위 알뜰유심 필수 유지기간(개통일 포함 187일)과<br>미유지 시 정액 20만 원 환수 내용을 모두 확인했습니다.</p>'
       + '<div class="mv-sign"><span>' + (v.open ? korDate(v.open) : '________년 ______월 ______일') + '</span><span>고객명 : ' + fill(v.name, 'mv-name') + '</span><span>(서명)</span></div></div>'
       + '<div class="mv-foot"><span>마징가텔레콤 (신정점) · 담당 김민규 010-3896-8486</span><span>울산 남구 팔등로 63</span></div>'
       + '</div>';

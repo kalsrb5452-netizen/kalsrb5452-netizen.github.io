@@ -107,6 +107,7 @@
   const promoBlock=p=>'<b class="pcg-sub">'+esc(p.title)+'</b>'+String(p.text||'').split(' / ').map(t=>'<span class="pcg-line">'+esc(t)+'</span>').join('')+p.tiers.map(t=>'<span class="pcg-line pcg-inline">'+pcgTier(t[0])+' '+pcgWon(t[1])+(t[2]?' ('+esc(t[2])+')':'')+'</span>').join('');
   if(x.promo)put('프로모션',promoBlock(x.promo));
   if(x.promo2)put('프로모션2',promoBlock(x.promo2));
+  put('25/37개월 이후 할인',esc(x.after||''));
   put('유의사항',lines(x.promoNotes));
   put('추가 혜택',lines(x.extra));
   put('발급 방법',esc(x.issue||''));
@@ -145,6 +146,8 @@
   'KT-26':'연회비 국내전용 20,000원 · 해외겸용(Visa) 23,000원',
   'KT-27':'연회비 25,000원 (국내전용·해외겸용 VISA·Mastercard 동일)',
   'KT-28':'연회비 25,000원 (국내전용·해외겸용 VISA 동일)',
+  'KT-29':'연회비 25,000원 (국내전용·해외겸용 Master·AMEX 동일)',
+  'KT-30':'연회비 국내전용 15,000원 · 해외겸용(Mastercard) 18,000원',
   'LGU-31':'연회비 20,000원 (국내전용·해외겸용 VISA 동일)',
   'LGU-32':'연회비 20,000원 (국내·해외 VISA·MasterCard·AMEX 동일)',
   'LGU-33':'연회비 국내전용 22,000원 · 해외겸용(Mastercard) 25,000원',
@@ -185,12 +188,13 @@
    const x=det[id];if(!x)return '';
    const main=x.promo?x.promo.tiers.map(t=>[t[0],t[1],t[2]||'']):x.base.tiers.map(t=>[t[0],t[1],'']);
    const promoLabel=x.promo?'프로모션 포함':'기본 할인 (프로모션 없음)';
-   const sub=[x.base.cond?'['+x.base.cond+']':'',x.kind].filter(Boolean).join(' · ')+' · 2026년 12월 기준';
+   const asOfLabel=x.asOf||'2026년 12월';
+   const sub=[x.base.cond?'['+x.base.cond+']':'',x.kind].filter(Boolean).join(' · ')+' · '+asOfLabel+' 기준';
    return '<section class="pv-section partner-card-guide" data-partner-card="'+esc(id)+'"><div class="pcg-head"><div class="pcg-title"><span class="pcg-badge">'+esc(x.carrier)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(sub)+'</p></div>'+(x.qrImage?'<div class="pcg-qr"><img src="'+esc(x.qrImage)+'" alt="'+esc(x.name)+' 발급·이벤트 QR"><span>발급·이벤트 QR</span></div>':'')+'</div>'
     +'<h4 class="pcg-h">전월실적별 월 할인액</h4><table class="pcg-tiers"><thead><tr><th>전월실적 구간</th><th>월 할인액</th><th>24개월 총 할인액</th><th>프로모션</th></tr></thead><tbody>'+main.map(t=>'<tr><td>'+pcgTier(t[0])+'</td><td><strong>'+pcgWon(t[1])+'</strong>'+(t[2]?'<small>'+esc(t[2])+'</small>':'')+'</td><td>'+pcgWon(t[1]*24)+'</td><td>'+promoLabel+'</td></tr>').join('')+'</tbody></table>'
     +'<h4 class="pcg-h">카드 기본 정보</h4>'+pcgRows(x)
     +pcgCautions(x,id)
-    +'<p class="pv-note pcg-source">제휴카드 안내서 2026년 12월 기준. 혜택 내용은 카드사 사정에 따라 바뀔 수 있으니 자세한 내용은 카드사 안내를 확인해 주세요.</p></section>';
+    +'<p class="pv-note pcg-source">제휴카드 안내서 '+esc(asOfLabel)+' 기준. 혜택 내용은 카드사 사정에 따라 바뀔 수 있으니 자세한 내용은 카드사 안내를 확인해 주세요.</p></section>';
   }).join('');
  }
 

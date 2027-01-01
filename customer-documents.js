@@ -94,7 +94,7 @@
 
  // 2026-12-21 사장님 확정(08:42): 고객안내서 맨 끝 별도 쪽에 선택한 제휴카드 안내 표만 추가(고객제안서·3사비교서 제외).
  // 여러 회선이 같은 카드를 고르면 한 번만, 서로 다른 카드는 고른 순서대로 카드마다 한 쪽씩.
- function selectedPartnerCards(c){const ids=[];c.members.forEach(m=>{carriers.forEach((car,j)=>{if(j!==c.index&&m.carrier!==car)return;const d=deviceQuote(m,j),id=d?.card?.card?.id;if(id&&!ids.includes(id))ids.push(id);});});return ids;}
+ function selectedPartnerCards(c){const ids=[];c.members.forEach(m=>{carriers.forEach((car,j)=>{if(j!==c.index)return;const d=deviceQuote(m,j),id=d?.card?.card?.id;if(id&&!ids.includes(id))ids.push(id);});});return ids;}
  const pcgWon=n=>Number(n).toLocaleString('ko-KR')+'원';
  const pcgMan=n=>n>=10000?(n%10000?Math.floor(n/10000)+'만 '+(n%10000/1000)+'천원':(n/10000)+'만원'):pcgWon(n);
  const pcgTier=n=>'전월실적 '+pcgMan(n)+' 이상';

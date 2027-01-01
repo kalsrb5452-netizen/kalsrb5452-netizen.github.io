@@ -3,8 +3,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const openingExtras=carrier=>extras.filter(item=>item[0]===carrier&&!item[1].includes('보험')).map(item=>item[1]);
 const applyDeviceExtras=member=>{if(member.device?.model)member.options.forEach((option,index)=>{option.extras=openingExtras(carriers[index]);});};
+// 2027-01-01 사장님 지시: 새 회선은 전월실적 30만원 구간의 기본 제휴카드를 선택한다. 저장된 견적은 복원할 때 그대로 둔다.
+const defaultPartnerCardDevice=()=>Object.fromEntries(['SKT-4','KT-17','LGU-30'].flatMap((id,i)=>[
+ ['card_'+i,id],['cardTier_'+i,String(partnerCardRates[carriers[i]].find(c=>c.id===id).tiers.findIndex(t=>t[0]===300000))]
+]));
 const fresh=(added=false)=>({
   payoutBank:'',payoutAccount:'',payoutHolder:'',customerName:'',customerPhone:'',customerBirth:'',agency:'',carrier:'SKT',current:'',currentList:'current',age:'',welfare:'',openingPeriod:!added,
+  device:{model:'',capacity:'256',change:'move',term:'0',custom512_0:'',custom512_1:'',custom512_2:'',...defaultPartnerCardDevice()},
   options:carriers.map(carrier=>({
     initial:'',after:'',insurance:'',subsidy:'selection24',post24Selection:true,simSupport:'',
     extras:added?[]:openingExtras(carrier),

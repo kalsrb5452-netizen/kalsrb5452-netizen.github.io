@@ -36,7 +36,7 @@
     sheet.className = 'pc-sheet';
     sheet.dataset.page = String(n);
     const img = document.createElement('img');
-    img.src = 'partner-cards/' + list.folder + '/' + carrier.id + '-' + n + '.jpg';
+    img.src = 'partner-cards/' + list.folder + '/' + carrier.id + '-' + n + '.jpg' + (carrier.imageVersion ? '?v=' + carrier.imageVersion : '');
     img.alt = carrier.label + ' 제휴카드 안내 ' + n + '/' + carrier.pages + '쪽 (' + list.month + ' 기준)';
     img.decoding = 'async';
     const cap = document.createElement('figcaption');

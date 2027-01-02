@@ -66,7 +66,6 @@ const partnerCardRates={
   {id:'LGU-34',row:34,name:"스마트플랜 Plus 신한카드",short:"스마트플랜 Plus 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]]},
   {id:'LGU-35',row:35,name:"LG U+ Bora 신한카드 BigPlus",short:"LG U+ Bora 신한카드 BigPlus",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,24000]]},
   {id:'LGU-30',row:30,name:"LGU+ 라이트할부II ‖ KB국민카드",short:"LGU+ 라이트할부II KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,24000],[700000,25000],[1000000,26000]]},
-  {id:'LGU-32',row:32,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
   {id:'LGU-38',row:38,name:"LG U+ X 36 우리카드",short:"LG U+ X 36 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,27000],[1200000,29000]],months36:true},
   {id:'LGU-31',row:31,name:"LG U+ 삼성카드",short:"LG U+ 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
   {id:'LGU-40',row:40,name:"LG U+ 라이트 삼성카드",short:"LG U+ 라이트 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},

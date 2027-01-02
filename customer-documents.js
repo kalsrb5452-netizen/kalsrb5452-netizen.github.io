@@ -158,10 +158,12 @@
   'LGU-39':'연회비 25,000원 (국내전용·해외겸용 VISA·Mastercard 동일)',
   'LGU-40':'연회비 25,000원 (국내전용·해외겸용 Mastercard·JCB 동일)',
   'LGU-41':'연회비 25,000원 (국내·해외 동일)',
-  'LGU-42':'연회비 20,000원 (국내·해외 동일)'
+  'LGU-42':'연회비 20,000원 (국내·해외 동일)',
+  'LGU-43':'연회비 25,000원 (국내·해외 동일)',
+  'LGU-44':'연회비 W 15,000원 · Master 17,000원'
  };
  function pcgCautions(x,id){
-  const kb=['SKT|T 라이트 KB국민카드','KT|KT 할부 Plus KB국민카드','LG U+|LGU+ 라이트할부 ‖ KB국민카드'];
+  const kb=['SKT|T 라이트 KB국민카드','KT|KT 할부 Plus KB국민카드','LG U+|LGU+ 라이트할부II ‖ KB국민카드'];
   const key=x.carrier+'|'+x.name;
   const store='<strong class="pcg-store-notice">'+esc(pcgStoreNotice)+'</strong>';
   let items=[];

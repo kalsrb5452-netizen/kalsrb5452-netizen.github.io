@@ -65,21 +65,20 @@ const partnerCardRates={
   {id:'KT-18',row:18,name:"KT 삼성카드",short:"KT 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]}
  ],
  'LG U+':[
-  {id:'LGU-30',row:30,name:"LGU+ 라이트할부 ‖ KB국민카드",short:"LGU+ 라이트할부 KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,25000],[700000,26000],[1000000,27000]]},
-  {id:'LGU-31',row:31,name:"LG U+ 삼성카드",short:"LG U+ 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
-  {id:'LGU-32',row:32,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
-  {id:'LGU-33',row:33,name:"LG U+ 애플리즘 신한카드 (※아이폰 전용)",short:"LG U+ 애플리즘 신한카드",issuer:"신한카드",kind:"기본할인(프로모션 없음)",tiers:[[300000,10000],[700000,15000]]},
   {id:'LGU-34',row:34,name:"스마트플랜 Plus 신한카드",short:"스마트플랜 Plus 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,24000]]},
   {id:'LGU-35',row:35,name:"LG U+ Bora 신한카드 BigPlus",short:"LG U+ Bora 신한카드 BigPlus",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,24000]]},
-  {id:'LGU-36',row:36,name:"더 심플 하나카드",short:"더 심플 하나카드",issuer:"하나카드",kind:"기본할인(프로모션 없음)",tiers:[[300000,10000],[800000,15000]]},
-  {id:'LGU-38',row:38,name:"LG U+ X 36 우리카드",short:"LG U+ X 36 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,21000],[800000,26000],[1200000,28000]],months36:true},
-  {id:'LGU-39',row:39,name:"LG U+ X 우리카드",short:"LG U+ X 우리카드",issuer:"우리카드",kind:"기본할인(프로모션 없음)",tiers:[[400000,10000],[800000,15000],[1200000,20000]],months36:true},
+  {id:'LGU-30',row:30,name:"LGU+ 라이트할부II ‖ KB국민카드",short:"LGU+ 라이트할부II KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,24000],[700000,25000],[1000000,26000]]},
+  {id:'LGU-32',row:32,name:"현대카드 M Edition3 (통신할인형 2.0)",short:"현대카드 M Edition3 (통신할인형 2.0)",issuer:"현대카드",kind:"프로모션(기본+추가)",tiers:[[500000,29000],[1000000,31000]]},
+  {id:'LGU-38',row:38,name:"LG U+ X 36 우리카드",short:"LG U+ X 36 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,27000],[1200000,29000]],months36:true},
+  {id:'LGU-31',row:31,name:"LG U+ 삼성카드",short:"LG U+ 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]},
   {id:'LGU-40',row:40,name:"LG U+ 라이트 삼성카드",short:"LG U+ 라이트 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},
   {id:'LGU-41',row:41,name:"LG U+ X LOCA 라이트할부",short:"LG U+ X LOCA 라이트할부",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[500000,34000],[1000000,35000]]},
-  {id:'LGU-42',row:42,name:"LG U+ X LOCA 롯데카드",short:"LG U+ X LOCA 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[300000,21000],[700000,22000],[1200000,23000]]}
+  {id:'LGU-43',row:43,name:"U+ DC 롯데카드",short:"U+ DC 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[400000,28000],[800000,29000]]},
+  {id:'LGU-42',row:42,name:"LG U+ X LOCA 롯데카드",short:"LG U+ X LOCA 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[300000,21000],[700000,22000],[1200000,23000]],months36:true},
+  {id:'LGU-44',row:44,name:"NH농협 올원 LG U+ 카드",short:"NH농협 올원 LG U+ 카드",issuer:"농협카드",kind:"프로모션(기본+추가)",tiers:[[300000,24000],[700000,26000]]}
  ]
 };
-const partnerCardRatesExcluded=[{"carrier": "LGU", "row": 37, "name": "U+Family 하나카드", "reason": "시트 기본할인 없음(-), 프로모션은 통신요금 비례 \"최대\" 금액이라 고정 할인액이 없음"}];
+const partnerCardRatesExcluded=[];
 // 예전 '제휴카드 결합 시세 적용' 체크(conditions.partnerCardPrice)는 피땀 시세표에서 고른 KB국민카드 최저 구간(24개월 600,000원)으로 읽는다.
 const partnerCardLegacyDefault={'SKT':'SKT-4','KT':'KT-17','LG U+':'LGU-30'},partnerCardLegacyTotal=600000;
 // 시트 E86 적용 시세(devicePriceCardRows)에 반영된 통신사별 카드 24개월 할인액: SK(0,1)=T라이트 신한카드 528,000원(2027-01-01 15시 시트 선택), KT(2,3)=KB국민카드 576,000원, LG(4,5)=KB국민카드 600,000원.

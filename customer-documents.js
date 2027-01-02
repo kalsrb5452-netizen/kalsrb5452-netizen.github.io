@@ -190,7 +190,7 @@
    const x=det[id];if(!x)return '';
    const main=x.promo?x.promo.tiers.map(t=>[t[0],t[1],t[2]||'']):x.base.tiers.map(t=>[t[0],t[1],'']);
    const promoLabel=x.promo?'프로모션 포함':'기본 할인 (프로모션 없음)';
-   const asOfLabel=x.asOf||'2026년 12월';
+   const asOfLabel=x.asOf||'2027년 1월';
    const sub=[x.base.cond?'['+x.base.cond+']':'',x.kind].filter(Boolean).join(' · ')+' · '+asOfLabel+' 기준';
    return '<section class="pv-section partner-card-guide" data-partner-card="'+esc(id)+'"><div class="pcg-head"><div class="pcg-title"><span class="pcg-badge">'+esc(x.carrier)+'</span><h3>'+esc(x.name)+'</h3><p>'+esc(sub)+'</p></div>'+(x.qrImage?'<div class="pcg-qr"><img src="'+esc(x.qrImage)+'" alt="'+esc(x.name)+' 발급·이벤트 QR"><span>발급·이벤트 QR</span></div>':'')+'</div>'
     +'<h4 class="pcg-h">전월실적별 월 할인액</h4><table class="pcg-tiers"><thead><tr><th>전월실적 구간</th><th>월 할인액</th><th>24개월 총 할인액</th><th>프로모션</th></tr></thead><tbody>'+main.map(t=>'<tr><td>'+pcgTier(t[0])+'</td><td><strong>'+pcgWon(t[1])+'</strong>'+(t[2]?'<small>'+esc(t[2])+'</small>':'')+'</td><td>'+pcgWon(t[1]*24)+'</td><td>'+promoLabel+'</td></tr>').join('')+'</tbody></table>'

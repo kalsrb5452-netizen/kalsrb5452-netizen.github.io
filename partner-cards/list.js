@@ -9,7 +9,7 @@ window.partnerCardList = {
   folder: '202701',
   carriers: [
     { id: 'skt', label: 'SKT',   title: 'SKT 라이트할부 제휴카드 안내',  version: '2027.01', asOf: '2027.01', pages: 3 },
-    { id: 'kt',  label: 'KT',    title: 'KT 슈퍼할부 제휴카드 안내',     version: '2027.01', asOf: '2027.01', pages: 3 },
+    { id: 'kt',  label: 'KT',    title: 'KT 슈퍼할부 제휴카드 안내',     version: '2027.01', asOf: '2027.01', pages: 2 },
     { id: 'lgu', label: 'LG U+', title: 'LG U+ 장기할부 제휴카드 안내',  version: '2027.01', asOf: '2027.01', pages: 4 }
   ]
 };

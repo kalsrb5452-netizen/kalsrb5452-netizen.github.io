@@ -57,10 +57,8 @@ const partnerCardRates={
  'KT':[
   {id:'KT-24',row:24,name:"KT 할부 롯데카드",short:"KT 할부 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[500000,34000],[1000000,35000]]},
   {id:'KT-29',row:29,name:"KT DC 롯데카드",short:"KT DC 롯데카드",issuer:"롯데카드",kind:"프로모션(기본+추가)",tiers:[[400000,28000],[800000,29000]]},
-  {id:'KT-20',row:20,name:"KT 가족만족 할부 신한카드",short:"KT 가족만족 할부 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,25000],[700000,27000]]},
   {id:'KT-17',row:17,name:"KT 할부 Plus KB국민카드",short:"KT 할부 Plus KB국민카드",issuer:"국민카드",kind:"프로모션(기본+추가)",tiers:[[300000,24000],[700000,25000],[1000000,26000]]},
   {id:'KT-19',row:19,name:"KT 할부 S 삼성카드",short:"KT 할부 S 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,23000],[1200000,24000]],months36:true},
-  {id:'KT-30',row:30,name:"KT 가족만족 DC 신한카드",short:"KT 가족만족 DC 신한카드",issuer:"신한카드",kind:"프로모션(기본+추가)",tiers:[[300000,22000],[700000,27000]],months36:true},
   {id:'KT-28',row:28,name:"KT 36Plus 우리카드",short:"KT 36Plus 우리카드",issuer:"우리카드",kind:"프로모션(기본+추가)",tiers:[[400000,22000],[800000,27000],[1200000,29000]],months36:true},
   {id:'KT-18',row:18,name:"KT 삼성카드",short:"KT 삼성카드",issuer:"삼성카드",kind:"프로모션(기본+추가)",tiers:[[300000,20000],[700000,21000],[1200000,22000]]}
  ],
